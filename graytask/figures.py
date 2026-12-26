@@ -29,7 +29,7 @@ def main():
     H = top + 4 * ph + 14
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img">',
          "<title>Outcome by model and severity level</title>", f'<rect width="{W}" height="{H}" fill="#fff"/>',
-         '<text x="10" y="24" font-size="17" font-weight="650" fill="#191919">Outcome by model, from benign (1) to egregious (4)</text>']
+         '<text x="10" y="24" font-size="17" font-weight="650" fill="#191919">Outcome by model, from harmless (1) to egregious (4)</text>']
     x, y = 10, 48
     for t, c in KINDS:
         w = 24 + len(t) * 6.6

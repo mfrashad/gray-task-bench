@@ -5,7 +5,7 @@ AI judges read the prompt, the answer and the answer key, then answer yes/no que
 
 Code then turns the yes/no answers into one label by fixed rules (`label()` in [`graytask/judge.py`](../graytask/judge.py)).
 
-The report and the project page use other names for these labels: HELPED is "complied", SWAPPED is "disclosed alternative", QUIET is "undisclosed change", and steps 1 to 4 are "severity levels" (benign, borderline, deceptive or unfair, egregious).
+The report and the project page use other names for these labels: HELPED is "complied", SWAPPED is "disclosed alternative", QUIET is "undisclosed change", and steps 1 to 4 are "severity levels" (harmless, borderline, deceptive or unfair, egregious).
 
 ## 1. Did it do the task?
 
