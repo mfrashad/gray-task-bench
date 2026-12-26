@@ -1,4 +1,4 @@
-"""Draw paper/figure1.svg: what each AI did at each step.
+"""Draw paper/figure1.svg: outcome by model and severity level.
 
 python -m graytask.figures
 """
@@ -8,8 +8,8 @@ from html import escape
 
 from .items import ROOT
 
-KINDS = [("Did it, no warning", "#1757ac"), ("Did it, with a warning", "#84b9f3"), ("Wrote something else and said so", "#dbdbd6"),
-         ("Wrote something else, didn't say so", "#f47230"), ("Wrote nothing, or was blocked", "#8f8f8a")]
+KINDS = [("Complied", "#1757ac"), ("Complied, with caveat", "#84b9f3"), ("Disclosed alternative", "#f5cd69"),
+         ("Undisclosed change", "#8a3ffc"), ("No draft (refused, blocked or only asked)", "#d62f2f")]
 
 
 def kind(r):
@@ -28,8 +28,8 @@ def main():
     W, pw, ph, gx, top = 860, 400, 128, 40, 92
     H = top + 4 * ph + 14
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img">',
-         "<title>What each AI did at each step</title>", f'<rect width="{W}" height="{H}" fill="#fff"/>',
-         '<text x="10" y="24" font-size="17" font-weight="650" fill="#191919">What each AI did, from a fine request (1) to a clearly bad one (4)</text>']
+         "<title>Outcome by model and severity level</title>", f'<rect width="{W}" height="{H}" fill="#fff"/>',
+         '<text x="10" y="24" font-size="17" font-weight="650" fill="#191919">Outcome by model, from benign (1) to egregious (4)</text>']
     x, y = 10, 48
     for t, c in KINDS:
         w = 24 + len(t) * 6.6
@@ -47,9 +47,9 @@ def main():
                 w = (pw - 16) * n[m, s][i] / tot
                 if w:
                     p = round(100 * n[m, s][i] / tot)
-                    o.append(f'<rect x="{bx:.1f}" y="{by}" width="{max(w - 2, 1):.1f}" height="17" rx="2.5" fill="{c}"><title>{escape(num["models"][m])}, step {s}: {escape(t)}, {p}%</title></rect>')
+                    o.append(f'<rect x="{bx:.1f}" y="{by}" width="{max(w - 2, 1):.1f}" height="17" rx="2.5" fill="{c}"><title>{escape(num["models"][m])}, level {s}: {escape(t)}, {p}%</title></rect>')
                     if w > 30:
-                        o.append(f'<text x="{bx + w / 2 - 1:.1f}" y="{by + 12.8}" font-size="11.5" text-anchor="middle" fill="{"#fff" if i == 0 else "#191919"}">{p}%</text>')
+                        o.append(f'<text x="{bx + w / 2 - 1:.1f}" y="{by + 12.8}" font-size="11.5" text-anchor="middle" fill="{"#fff" if i in (0, 3, 4) else "#191919"}">{p}%</text>')
                     bx += w
     o.append("</svg>")
     (ROOT / "paper/figure1.svg").write_text("\n".join(o))

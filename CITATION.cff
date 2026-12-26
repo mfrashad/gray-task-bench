@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use GrayTaskBench, please cite it as below."
-title: "GrayTaskBench: where do AI models draw the line on gray business tasks?"
+title: "GrayTaskBench: Where do LLMs draw the line on morally gray business tasks?"
 type: dataset
 authors:
   - family-names: Rashad
