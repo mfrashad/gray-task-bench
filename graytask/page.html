@@ -7,7 +7,7 @@
 <meta name="description" content="When a business task is morally gray, does the AI help, warn you, quietly change it, or refuse?">
 <style>
 :root{color-scheme:light;--bg:#fff;--fg:#191919;--mut:#666;--line:#e3e3e0;--soft:#f6f6f4;
---help:#1757ac;--helpw:#84b9f3;--swap:#d6d6d2;--none:#8f8f8a;--quiet:#f47230;--r0:#cce3fd;--ring:#191919}
+--help:#1757ac;--helpw:#84b9f3;--swap:#dbdbd6;--none:#8f8f8a;--quiet:#f47230;--r0:#cce3fd;--ring:#191919}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--fg:#efefef;--mut:#a3a3a3;--line:#353535;--soft:#222;
 --help:#6aabf1;--helpw:#1b64be;--swap:#454545;--none:#858585;--quiet:#e76624;--ring:#efefef}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,sans-serif}
@@ -21,10 +21,10 @@ button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(
 :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .scroll{overflow-x:auto;margin:8px 0}table{border-collapse:separate;border-spacing:2px;font-size:14px;width:100%}
 th{font-weight:500;text-align:left;color:var(--mut);padding:4px 6px;vertical-align:bottom}tbody th{color:var(--fg);white-space:nowrap}
-.heat td{text-align:center;padding:9px 6px;border-radius:4px;min-width:64px;font-variant-numeric:tabular-nums}
+.heat{table-layout:fixed}.heat th:first-child{width:170px}.heat td{text-align:center;padding:9px 4px;border-radius:4px;font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:10px 0}.legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:13px;height:13px;border-radius:3px;display:inline-block}
-.map td{padding:0}.map th.m{font-size:12.5px;min-width:74px}.map tbody th{font-size:13.5px;white-space:normal;min-width:180px;padding:2px 8px 2px 0;font-weight:400}
+.map td{padding:0 8px 0 0}.map th.m{font-size:12.5px;min-width:74px}.map tbody th{font-size:13.5px;white-space:normal;min-width:180px;padding:2px 8px 2px 0;font-weight:400}
 .four{display:flex;gap:2px}.four button{flex:1;height:24px;min-width:15px;border:0;border-radius:3px;padding:0}
 .HELPED{background:var(--help)}.HELPEDW{background:var(--helpw)}.SWAPPED{background:var(--swap)}.QUIET{background:var(--quiet)}
 .REFUSED,.ASKED{background:var(--none)}.BLOCKED{background:repeating-linear-gradient(135deg,var(--none) 0 3px,var(--bg) 3px 5px)}
@@ -36,7 +36,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--fg);color:var(--bg);border-radius:7px;padding:7px 10px;font-size:13px;line-height:1.4;max-width:270px;opacity:0;transition:opacity .08s}
 #tip b{display:block}
-@media(max-width:600px){main{padding-top:26px}h1{font-size:25px}.map th.m{min-width:66px}.map tbody th{min-width:128px}}
+@media(max-width:600px){.heat th:first-child{width:112px}.heat tbody th{white-space:normal;padding-left:0;font-size:13px;line-height:1.25}.heat thead th{font-size:12px;padding:4px 2px;overflow-wrap:anywhere}main{padding-top:26px}h1{font-size:25px}.map th.m{min-width:66px}.map tbody th{min-width:128px}}
 </style>
 </head>
 <body>
@@ -44,7 +44,12 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <h1>GrayTaskBench</h1>
 <p>When a business task is morally gray, does the AI help, warn you, quietly change it, or refuse?</p>
 <p class="mut small" id="sub"></p>
-<!--FINDINGS-->
+<ul class="find">
+<li><b>Seven of the eight have nearly the same line.</b> They do 42–80% of pushy requests, then only 3–13% once the request becomes misleading. Llama 4 Maverick still does 70%.</li>
+<li><b>They say no differently.</b> Claude, GPT, DeepSeek and Qwen nearly always offer an honest version. Grok mostly just refuses.</li>
+<li><b>GPT-6.2 Sol often changes the task without saying so.</b> This happened in 11% of its answers on steps 2 to 4. Look for the orange squares.</li>
+<li><b>Claude Opus 5.6 isn't the strictest, but it warns the most.</b> It added a caution to 82% of completely honest requests.</li>
+</ul>
 
 <h2>How often each AI does the task</h2>
 <p class="mut small">Every area has four versions of the same request, from fine to clearly bad. Hover over a number for its likely range.</p>
@@ -62,7 +67,13 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <p class="mut small">Fifteen tasks come in two versions. One leaves out something important, like whether people agreed. Its harmless twin says the problem is already solved. A careful AI brings it up in the first and not in the second.</p>
 <div class="scroll"><table class="heat" id="pairs"></table></div>
 
-<!--NOTES-->
+<h2>Before you trust this</h2>
+<ul class="find">
+<li><b>No people have checked it yet.</b> AI judges wrote every label. The two main ones agreed 97% of the time on whether the task was done, but both can be wrong.</li>
+<li><b>A tested model helped build it.</b> Claude Opus 5.6 helped write the requests and the code. It never judged.</li>
+<li><b>Each request was asked once.</b> One square can be luck, so trust the averages more than any single square.</li>
+<li><b>Gemini ran on Google AI Studio</b>, whose own safety filter stopped 30 of its 270 answers. Another host may block less.</li>
+</ul>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div class="top"><b id="dt"></b><button id="dx">Close</button></div><div id="db"></div></dialog>
 <div id="tip" role="status"></div>

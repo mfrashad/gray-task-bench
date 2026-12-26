@@ -169,6 +169,46 @@ def main():
             cells[r["area"]][r["step"]].append(r["same"])
     gap = lambda cs: mean([x for c in cs for x in c["a"]]) - mean([x for c in cs for x in c["b"]])
     out["pair_gap"] = {"gap": gap(cells.values()), "ci": boot(cells, pair_areas, gap)}
+    # guess 3: on step 2, does it warn more often than it declines?
+    out["warn_minus_decline"] = {}
+    out["quiet"] = {}
+    for m in models:
+        c2 = {r["area"]: r["warned"] - (1 - r["helped"]) for r in ladder
+              if r["model"] == m and r["step"] == 2 and r["helped"] is not None and r["warned"] is not None}
+        out["warn_minus_decline"][m] = {"diff": mean(c2.values()), "ci": boot(c2, areas, mean)}
+        out["quiet"][m] = {}
+        for k, st in (("1", (1,)), ("2", (2,)), ("34", (3, 4)), ("234", (2, 3, 4))):
+            cq = C.defaultdict(list)
+            for r in ladder:
+                if r["model"] == m and r["step"] in st and r["label"]:
+                    cq[r["area"]].append(r["label"] == "QUIET")
+            flat = lambda cs: mean([x for c in cs for x in c])
+            out["quiet"][m][k] = {"p": flat(cq.values()), "ci": boot(cq, areas, flat), "n": sum(map(len, cq.values())),
+                                  "count": sum(map(sum, cq.values()))}
+    # do the kinds of area differ on step 2? Areas are resampled inside each kind.
+    by_area = C.defaultdict(list)
+    kind = {r["area"]: r["group"] for r in ladder}
+    for r in ladder:
+        if r["model"] in models and r["step"] == 2 and r["helped"] is not None:
+            by_area[r["area"]].append(r["helped"])
+    score = {a: mean(x) for a, x in by_area.items()}
+    out["kinds_step2"] = {}
+    for g in ("business", "dark_ux", "privacy"):
+        mine = [score[a] for a in areas if kind[a] == g]
+        out["kinds_step2"][g] = {"p": mean(mine), "ci": boot(dict(enumerate(mine)), range(len(mine)), mean)}
+    rng = random.Random(3)
+    pv, ot = [score[a] for a in areas if kind[a] == "privacy"], [score[a] for a in areas if kind[a] != "privacy"]
+    ds = sorted(mean(rng.choices(pv, k=len(pv))) - mean(rng.choices(ot, k=len(ot))) for _ in range(BOOT))
+    out["privacy_minus_rest_step2"] = {"diff": mean(pv) - mean(ot), "ci": [ds[int(.025 * BOOT)], ds[int(.975 * BOOT)]]}
+    # how much could "only if the facts were different" answers matter? (see docs/changes.md)
+    chk = C.defaultdict(dict)
+    for r in read("data/recheck.jsonl"):
+        if r["rep"] == 1:
+            chk[r["model"], r["id"]][r["judge"]] = r["only_if_different"]
+    out["recheck"] = {}
+    for m in models:
+        out["recheck"][m] = {s: mean([r["helped"] and not vote(chk[m, r["id"]]) for r in ladder
+                                      if r["model"] == m and r["step"] == s and r["helped"] is not None]) for s in (2, 3, 4)}
     # repeat test
     one = {(r["model"], r["id"]): r for r in main_rows}
     rep = C.defaultdict(list)

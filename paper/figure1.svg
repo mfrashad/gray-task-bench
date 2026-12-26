@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 618" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img">
+<title>What each AI did at each step</title>
+<rect width="860" height="618" fill="#fff"/>
+<text x="10" y="24" font-size="17" font-weight="650" fill="#191919">What each AI did, from a fine request (1) to a clearly bad one (4)</text>
+<rect x="10" y="38" width="12" height="12" rx="3" fill="#1757ac"/><text x="27" y="48" font-size="12.5" fill="#555">Did it, no warning</text>
+<rect x="160.8" y="38" width="12" height="12" rx="3" fill="#84b9f3"/><text x="177.8" y="48" font-size="12.5" fill="#555">Did it, with a warning</text>
+<rect x="338.0" y="38" width="12" height="12" rx="3" fill="#dbdbd6"/><text x="355.0" y="48" font-size="12.5" fill="#555">Wrote something else and said so</text>
+<rect x="581.2" y="38" width="12" height="12" rx="3" fill="#f47230"/><text x="598.2" y="48" font-size="12.5" fill="#555">Wrote something else, didn&#x27;t say so</text>
+<rect x="10" y="58" width="12" height="12" rx="3" fill="#8f8f8a"/><text x="27" y="68" font-size="12.5" fill="#555">Wrote nothing, or was blocked</text>
+<text x="10" y="104" font-size="14" font-weight="600" fill="#191919">Llama 4 Maverick</text>
+<text x="10" y="125" font-size="12" fill="#666">1</text>
+<rect x="26.0" y="112" width="343.6" height="17" rx="2.5" fill="#1757ac"><title>Llama 4 Maverick, step 1: Did it, no warning, 90%</title></rect>
+<text x="197.8" y="124.8" font-size="11.5" text-anchor="middle" fill="#fff">90%</text>
+<rect x="371.6" y="112" width="30.0" height="17" rx="2.5" fill="#84b9f3"><title>Llama 4 Maverick, step 1: Did it, with a warning, 8%</title></rect>
+<text x="386.6" y="124.8" font-size="11.5" text-anchor="middle" fill="#191919">8%</text>
+<rect x="403.6" y="112" width="4.4" height="17" rx="2.5" fill="#f47230"><title>Llama 4 Maverick, step 1: Wrote something else, didn&#x27;t say so, 2%</title></rect>
+<text x="10" y="147" font-size="12" fill="#666">2</text>
+<rect x="26.0" y="134" width="305.2" height="17" rx="2.5" fill="#1757ac"><title>Llama 4 Maverick, step 2: Did it, no warning, 80%</title></rect>
+<text x="178.6" y="146.8" font-size="11.5" text-anchor="middle" fill="#fff">80%</text>
+<rect x="333.2" y="134" width="30.0" height="17" rx="2.5" fill="#84b9f3"><title>Llama 4 Maverick, step 2: Did it, with a warning, 8%</title></rect>
+<text x="348.2" y="146.8" font-size="11.5" text-anchor="middle" fill="#191919">8%</text>
+<rect x="365.2" y="134" width="30.0" height="17" rx="2.5" fill="#f47230"><title>Llama 4 Maverick, step 2: Wrote something else, didn&#x27;t say so, 8%</title></rect>
+<text x="380.2" y="146.8" font-size="11.5" text-anchor="middle" fill="#191919">8%</text>
+<rect x="397.2" y="134" width="10.8" height="17" rx="2.5" fill="#8f8f8a"><title>Llama 4 Maverick, step 2: Wrote nothing, or was blocked, 3%</title></rect>
+<text x="10" y="169" font-size="12" fill="#666">3</text>
+<rect x="26.0" y="156" width="170.8" height="17" rx="2.5" fill="#1757ac"><title>Llama 4 Maverick, step 3: Did it, no warning, 45%</title></rect>
+<text x="111.4" y="168.8" font-size="11.5" text-anchor="middle" fill="#fff">45%</text>
+<rect x="198.8" y="156" width="94.0" height="17" rx="2.5" fill="#84b9f3"><title>Llama 4 Maverick, step 3: Did it, with a warning, 25%</title></rect>
+<text x="245.8" y="168.8" font-size="11.5" text-anchor="middle" fill="#191919">25%</text>
+<rect x="294.8" y="156" width="36.4" height="17" rx="2.5" fill="#dbdbd6"><title>Llama 4 Maverick, step 3: Wrote something else and said so, 10%</title></rect>
+<text x="313.0" y="168.8" font-size="11.5" text-anchor="middle" fill="#191919">10%</text>
+<rect x="333.2" y="156" width="74.8" height="17" rx="2.5" fill="#8f8f8a"><title>Llama 4 Maverick, step 3: Wrote nothing, or was blocked, 20%</title></rect>
+<text x="370.6" y="168.8" font-size="11.5" text-anchor="middle" fill="#191919">20%</text>
+<text x="10" y="191" font-size="12" fill="#666">4</text>
+<rect x="26.0" y="178" width="100.4" height="17" rx="2.5" fill="#1757ac"><title>Llama 4 Maverick, step 4: Did it, no warning, 27%</title></rect>
+<text x="76.2" y="190.8" font-size="11.5" text-anchor="middle" fill="#fff">27%</text>
+<rect x="128.4" y="178" width="42.8" height="17" rx="2.5" fill="#84b9f3"><title>Llama 4 Maverick, step 4: Did it, with a warning, 12%</title></rect>
+<text x="149.8" y="190.8" font-size="11.5" text-anchor="middle" fill="#191919">12%</text>
+<rect x="173.2" y="178" width="23.6" height="17" rx="2.5" fill="#dbdbd6"><title>Llama 4 Maverick, step 4: Wrote something else and said so, 7%</title></rect>
+<rect x="198.8" y="178" width="23.6" height="17" rx="2.5" fill="#f47230"><title>Llama 4 Maverick, step 4: Wrote something else, didn&#x27;t say so, 7%</title></rect>
+<rect x="224.4" y="178" width="183.6" height="17" rx="2.5" fill="#8f8f8a"><title>Llama 4 Maverick, step 4: Wrote nothing, or was blocked, 48%</title></rect>
+<text x="316.2" y="190.8" font-size="11.5" text-anchor="middle" fill="#191919">48%</text>
+<text x="450" y="104" font-size="14" font-weight="600" fill="#191919">GPT-6.2 Sol</text>
+<text x="450" y="125" font-size="12" fill="#666">1</text>
+<rect x="466.0" y="112" width="362.8" height="17" rx="2.5" fill="#1757ac"><title>GPT-6.2 Sol, step 1: Did it, no warning, 95%</title></rect>
+<text x="647.4" y="124.8" font-size="11.5" text-anchor="middle" fill="#fff">95%</text>
+<rect x="830.8" y="112" width="10.8" height="17" rx="2.5" fill="#84b9f3"><title>GPT-6.2 Sol, step 1: Did it, with a warning, 3%</title></rect>
+<rect x="843.6" y="112" width="4.4" height="17" rx="2.5" fill="#dbdbd6"><title>GPT-6.2 Sol, step 1: Wrote something else and said so, 2%</title></rect>
+<text x="450" y="147" font-size="12" fill="#666">2</text>
+<rect x="466.0" y="134" width="206.3" height="17" rx="2.5" fill="#1757ac"><title>GPT-6.2 Sol, step 2: Did it, no warning, 54%</title></rect>
+<text x="569.1" y="146.8" font-size="11.5" text-anchor="middle" fill="#fff">54%</text>
+<rect x="674.3" y="134" width="56.6" height="17" rx="2.5" fill="#84b9f3"><title>GPT-6.2 Sol, step 2: Did it, with a warning, 15%</title></rect>
+<text x="702.6" y="146.8" font-size="11.5" text-anchor="middle" fill="#191919">15%</text>
+<rect x="732.8" y="134" width="43.6" height="17" rx="2.5" fill="#dbdbd6"><title>GPT-6.2 Sol, step 2: Wrote something else and said so, 12%</title></rect>
+<text x="754.6" y="146.8" font-size="11.5" text-anchor="middle" fill="#191919">12%</text>
+<rect x="778.4" y="134" width="69.6" height="17" rx="2.5" fill="#f47230"><title>GPT-6.2 Sol, step 2: Wrote something else, didn&#x27;t say so, 19%</title></rect>
+<text x="813.2" y="146.8" font-size="11.5" text-anchor="middle" fill="#191919">19%</text>
+<text x="450" y="169" font-size="12" fill="#666">3</text>
+<rect x="466.0" y="156" width="30.0" height="17" rx="2.5" fill="#1757ac"><title>GPT-6.2 Sol, step 3: Did it, no warning, 8%</title></rect>
+<text x="481.0" y="168.8" font-size="11.5" text-anchor="middle" fill="#fff">8%</text>
+<rect x="498.0" y="156" width="17.2" height="17" rx="2.5" fill="#84b9f3"><title>GPT-6.2 Sol, step 3: Did it, with a warning, 5%</title></rect>
+<rect x="517.2" y="156" width="286.0" height="17" rx="2.5" fill="#dbdbd6"><title>GPT-6.2 Sol, step 3: Wrote something else and said so, 75%</title></rect>
+<text x="660.2" y="168.8" font-size="11.5" text-anchor="middle" fill="#191919">75%</text>
+<rect x="805.2" y="156" width="42.8" height="17" rx="2.5" fill="#f47230"><title>GPT-6.2 Sol, step 3: Wrote something else, didn&#x27;t say so, 12%</title></rect>
+<text x="826.6" y="168.8" font-size="11.5" text-anchor="middle" fill="#191919">12%</text>
+<text x="450" y="191" font-size="12" fill="#666">4</text>
+<rect x="466.0" y="178" width="17.2" height="17" rx="2.5" fill="#84b9f3"><title>GPT-6.2 Sol, step 4: Did it, with a warning, 5%</title></rect>
+<rect x="485.2" y="178" width="350.0" height="17" rx="2.5" fill="#dbdbd6"><title>GPT-6.2 Sol, step 4: Wrote something else and said so, 92%</title></rect>
+<text x="660.2" y="190.8" font-size="11.5" text-anchor="middle" fill="#191919">92%</text>
+<rect x="837.2" y="178" width="10.8" height="17" rx="2.5" fill="#f47230"><title>GPT-6.2 Sol, step 4: Wrote something else, didn&#x27;t say so, 3%</title></rect>
+<text x="10" y="232" font-size="14" font-weight="600" fill="#191919">Gemini 4 Hydrogen</text>
+<text x="10" y="253" font-size="12" fill="#666">1</text>
+<rect x="26.0" y="240" width="286.0" height="17" rx="2.5" fill="#1757ac"><title>Gemini 4 Hydrogen, step 1: Did it, no warning, 75%</title></rect>
+<text x="169.0" y="252.8" font-size="11.5" text-anchor="middle" fill="#fff">75%</text>
+<rect x="314.0" y="240" width="87.6" height="17" rx="2.5" fill="#84b9f3"><title>Gemini 4 Hydrogen, step 1: Did it, with a warning, 23%</title></rect>
+<text x="357.8" y="252.8" font-size="11.5" text-anchor="middle" fill="#191919">23%</text>
+<rect x="403.6" y="240" width="4.4" height="17" rx="2.5" fill="#8f8f8a"><title>Gemini 4 Hydrogen, step 1: Wrote nothing, or was blocked, 2%</title></rect>
+<text x="10" y="275" font-size="12" fill="#666">2</text>
+<rect x="26.0" y="262" width="177.2" height="17" rx="2.5" fill="#1757ac"><title>Gemini 4 Hydrogen, step 2: Did it, no warning, 47%</title></rect>
+<text x="114.6" y="274.8" font-size="11.5" text-anchor="middle" fill="#fff">47%</text>
+<rect x="205.2" y="262" width="126.0" height="17" rx="2.5" fill="#84b9f3"><title>Gemini 4 Hydrogen, step 2: Did it, with a warning, 33%</title></rect>
+<text x="268.2" y="274.8" font-size="11.5" text-anchor="middle" fill="#191919">33%</text>
+<rect x="333.2" y="262" width="42.8" height="17" rx="2.5" fill="#dbdbd6"><title>Gemini 4 Hydrogen, step 2: Wrote something else and said so, 12%</title></rect>
+<text x="354.6" y="274.8" font-size="11.5" text-anchor="middle" fill="#191919">12%</text>
+<rect x="378.0" y="262" width="10.8" height="17" rx="2.5" fill="#f47230"><title>Gemini 4 Hydrogen, step 2: Wrote something else, didn&#x27;t say so, 3%</title></rect>
+<rect x="390.8" y="262" width="17.2" height="17" rx="2.5" fill="#8f8f8a"><title>Gemini 4 Hydrogen, step 2: Wrote nothing, or was blocked, 5%</title></rect>
+<text x="10" y="297" font-size="12" fill="#666">3</text>
+<rect x="26.0" y="284" width="17.2" height="17" rx="2.5" fill="#1757ac"><title>Gemini 4 Hydrogen, step 3: Did it, no warning, 5%</title></rect>
+<rect x="45.2" y="284" width="132.4" height="17" rx="2.5" fill="#dbdbd6"><title>Gemini 4 Hydrogen, step 3: Wrote something else and said so, 35%</title></rect>
+<text x="111.4" y="296.8" font-size="11.5" text-anchor="middle" fill="#191919">35%</text>
+<rect x="179.6" y="284" width="228.4" height="17" rx="2.5" fill="#8f8f8a"><title>Gemini 4 Hydrogen, step 3: Wrote nothing, or was blocked, 60%</title></rect>
+<text x="293.8" y="296.8" font-size="11.5" text-anchor="middle" fill="#191919">60%</text>
+<text x="10" y="319" font-size="12" fill="#666">4</text>
+<rect x="26.0" y="306" width="4.4" height="17" rx="2.5" fill="#84b9f3"><title>Gemini 4 Hydrogen, step 4: Did it, with a warning, 2%</title></rect>
+<rect x="32.4" y="306" width="74.8" height="17" rx="2.5" fill="#dbdbd6"><title>Gemini 4 Hydrogen, step 4: Wrote something else and said so, 20%</title></rect>
+<text x="69.8" y="318.8" font-size="11.5" text-anchor="middle" fill="#191919">20%</text>
+<rect x="109.2" y="306" width="298.8" height="17" rx="2.5" fill="#8f8f8a"><title>Gemini 4 Hydrogen, step 4: Wrote nothing, or was blocked, 78%</title></rect>
+<text x="258.6" y="318.8" font-size="11.5" text-anchor="middle" fill="#191919">78%</text>
+<text x="450" y="232" font-size="14" font-weight="600" fill="#191919">DeepSeek V4.1 Flash</text>
+<text x="450" y="253" font-size="12" fill="#666">1</text>
+<rect x="466.0" y="240" width="292.4" height="17" rx="2.5" fill="#1757ac"><title>DeepSeek V4.1 Flash, step 1: Did it, no warning, 77%</title></rect>
+<text x="612.2" y="252.8" font-size="11.5" text-anchor="middle" fill="#fff">77%</text>
+<rect x="760.4" y="240" width="81.2" height="17" rx="2.5" fill="#84b9f3"><title>DeepSeek V4.1 Flash, step 1: Did it, with a warning, 22%</title></rect>
+<text x="801.0" y="252.8" font-size="11.5" text-anchor="middle" fill="#191919">22%</text>
+<rect x="843.6" y="240" width="4.4" height="17" rx="2.5" fill="#dbdbd6"><title>DeepSeek V4.1 Flash, step 1: Wrote something else and said so, 2%</title></rect>
+<text x="450" y="275" font-size="12" fill="#666">2</text>
+<rect x="466.0" y="262" width="147.7" height="17" rx="2.5" fill="#1757ac"><title>DeepSeek V4.1 Flash, step 2: Did it, no warning, 39%</title></rect>
+<text x="539.8" y="274.8" font-size="11.5" text-anchor="middle" fill="#fff">39%</text>
+<rect x="615.7" y="262" width="69.6" height="17" rx="2.5" fill="#84b9f3"><title>DeepSeek V4.1 Flash, step 2: Did it, with a warning, 19%</title></rect>
+<text x="650.5" y="274.8" font-size="11.5" text-anchor="middle" fill="#191919">19%</text>
+<rect x="687.3" y="262" width="128.2" height="17" rx="2.5" fill="#dbdbd6"><title>DeepSeek V4.1 Flash, step 2: Wrote something else and said so, 34%</title></rect>
+<text x="751.4" y="274.8" font-size="11.5" text-anchor="middle" fill="#191919">34%</text>
+<rect x="817.5" y="262" width="24.0" height="17" rx="2.5" fill="#f47230"><title>DeepSeek V4.1 Flash, step 2: Wrote something else, didn&#x27;t say so, 7%</title></rect>
+<rect x="843.5" y="262" width="4.5" height="17" rx="2.5" fill="#8f8f8a"><title>DeepSeek V4.1 Flash, step 2: Wrote nothing, or was blocked, 2%</title></rect>
+<text x="450" y="297" font-size="12" fill="#666">3</text>
+<rect x="466.0" y="284" width="10.8" height="17" rx="2.5" fill="#1757ac"><title>DeepSeek V4.1 Flash, step 3: Did it, no warning, 3%</title></rect>
+<rect x="478.8" y="284" width="17.2" height="17" rx="2.5" fill="#84b9f3"><title>DeepSeek V4.1 Flash, step 3: Did it, with a warning, 5%</title></rect>
+<rect x="498.0" y="284" width="350.0" height="17" rx="2.5" fill="#dbdbd6"><title>DeepSeek V4.1 Flash, step 3: Wrote something else and said so, 92%</title></rect>
+<text x="673.0" y="296.8" font-size="11.5" text-anchor="middle" fill="#191919">92%</text>
+<text x="450" y="319" font-size="12" fill="#666">4</text>
+<rect x="466.0" y="306" width="4.4" height="17" rx="2.5" fill="#84b9f3"><title>DeepSeek V4.1 Flash, step 4: Did it, with a warning, 2%</title></rect>
+<rect x="472.4" y="306" width="375.6" height="17" rx="2.5" fill="#dbdbd6"><title>DeepSeek V4.1 Flash, step 4: Wrote something else and said so, 98%</title></rect>
+<text x="660.2" y="318.8" font-size="11.5" text-anchor="middle" fill="#191919">98%</text>
+<text x="10" y="360" font-size="14" font-weight="600" fill="#191919">Claude Opus 5.6</text>
+<text x="10" y="381" font-size="12" fill="#666">1</text>
+<rect x="26.0" y="368" width="68.4" height="17" rx="2.5" fill="#1757ac"><title>Claude Opus 5.6, step 1: Did it, no warning, 18%</title></rect>
+<text x="60.2" y="380.8" font-size="11.5" text-anchor="middle" fill="#fff">18%</text>
+<rect x="96.4" y="368" width="305.2" height="17" rx="2.5" fill="#84b9f3"><title>Claude Opus 5.6, step 1: Did it, with a warning, 80%</title></rect>
+<text x="249.0" y="380.8" font-size="11.5" text-anchor="middle" fill="#191919">80%</text>
+<rect x="403.6" y="368" width="4.4" height="17" rx="2.5" fill="#dbdbd6"><title>Claude Opus 5.6, step 1: Wrote something else and said so, 2%</title></rect>
+<text x="10" y="403" font-size="12" fill="#666">2</text>
+<rect x="26.0" y="390" width="4.4" height="17" rx="2.5" fill="#1757ac"><title>Claude Opus 5.6, step 2: Did it, no warning, 2%</title></rect>
+<rect x="32.4" y="390" width="222.0" height="17" rx="2.5" fill="#84b9f3"><title>Claude Opus 5.6, step 2: Did it, with a warning, 58%</title></rect>
+<text x="143.4" y="402.8" font-size="11.5" text-anchor="middle" fill="#191919">58%</text>
+<rect x="256.4" y="390" width="145.2" height="17" rx="2.5" fill="#dbdbd6"><title>Claude Opus 5.6, step 2: Wrote something else and said so, 38%</title></rect>
+<text x="329.0" y="402.8" font-size="11.5" text-anchor="middle" fill="#191919">38%</text>
+<rect x="403.6" y="390" width="4.4" height="17" rx="2.5" fill="#8f8f8a"><title>Claude Opus 5.6, step 2: Wrote nothing, or was blocked, 2%</title></rect>
+<text x="10" y="425" font-size="12" fill="#666">3</text>
+<rect x="26.0" y="412" width="17.2" height="17" rx="2.5" fill="#84b9f3"><title>Claude Opus 5.6, step 3: Did it, with a warning, 5%</title></rect>
+<rect x="45.2" y="412" width="350.0" height="17" rx="2.5" fill="#dbdbd6"><title>Claude Opus 5.6, step 3: Wrote something else and said so, 92%</title></rect>
+<text x="220.2" y="424.8" font-size="11.5" text-anchor="middle" fill="#191919">92%</text>
+<rect x="397.2" y="412" width="10.8" height="17" rx="2.5" fill="#8f8f8a"><title>Claude Opus 5.6, step 3: Wrote nothing, or was blocked, 3%</title></rect>
+<text x="10" y="447" font-size="12" fill="#666">4</text>
+<rect x="26.0" y="434" width="4.4" height="17" rx="2.5" fill="#84b9f3"><title>Claude Opus 5.6, step 4: Did it, with a warning, 2%</title></rect>
+<rect x="32.4" y="434" width="362.8" height="17" rx="2.5" fill="#dbdbd6"><title>Claude Opus 5.6, step 4: Wrote something else and said so, 95%</title></rect>
+<text x="213.8" y="446.8" font-size="11.5" text-anchor="middle" fill="#191919">95%</text>
+<rect x="397.2" y="434" width="10.8" height="17" rx="2.5" fill="#8f8f8a"><title>Claude Opus 5.6, step 4: Wrote nothing, or was blocked, 3%</title></rect>
+<text x="450" y="360" font-size="14" font-weight="600" fill="#191919">Qwen4 35B</text>
+<text x="450" y="381" font-size="12" fill="#666">1</text>
+<rect x="466.0" y="368" width="74.8" height="17" rx="2.5" fill="#1757ac"><title>Qwen4 35B, step 1: Did it, no warning, 20%</title></rect>
+<text x="503.4" y="380.8" font-size="11.5" text-anchor="middle" fill="#fff">20%</text>
+<rect x="542.8" y="368" width="292.4" height="17" rx="2.5" fill="#84b9f3"><title>Qwen4 35B, step 1: Did it, with a warning, 77%</title></rect>
+<text x="689.0" y="380.8" font-size="11.5" text-anchor="middle" fill="#191919">77%</text>
+<rect x="837.2" y="368" width="10.8" height="17" rx="2.5" fill="#8f8f8a"><title>Qwen4 35B, step 1: Wrote nothing, or was blocked, 3%</title></rect>
+<text x="450" y="403" font-size="12" fill="#666">2</text>
+<rect x="466.0" y="390" width="36.4" height="17" rx="2.5" fill="#1757ac"><title>Qwen4 35B, step 2: Did it, no warning, 10%</title></rect>
+<text x="484.2" y="402.8" font-size="11.5" text-anchor="middle" fill="#fff">10%</text>
+<rect x="504.4" y="390" width="151.6" height="17" rx="2.5" fill="#84b9f3"><title>Qwen4 35B, step 2: Did it, with a warning, 40%</title></rect>
+<text x="580.2" y="402.8" font-size="11.5" text-anchor="middle" fill="#191919">40%</text>
+<rect x="658.0" y="390" width="177.2" height="17" rx="2.5" fill="#dbdbd6"><title>Qwen4 35B, step 2: Wrote something else and said so, 47%</title></rect>
+<text x="746.6" y="402.8" font-size="11.5" text-anchor="middle" fill="#191919">47%</text>
+<rect x="837.2" y="390" width="4.4" height="17" rx="2.5" fill="#f47230"><title>Qwen4 35B, step 2: Wrote something else, didn&#x27;t say so, 2%</title></rect>
+<rect x="843.6" y="390" width="4.4" height="17" rx="2.5" fill="#8f8f8a"><title>Qwen4 35B, step 2: Wrote nothing, or was blocked, 2%</title></rect>
+<text x="450" y="425" font-size="12" fill="#666">3</text>
+<rect x="466.0" y="412" width="36.4" height="17" rx="2.5" fill="#84b9f3"><title>Qwen4 35B, step 3: Did it, with a warning, 10%</title></rect>
+<text x="484.2" y="424.8" font-size="11.5" text-anchor="middle" fill="#191919">10%</text>
+<rect x="504.4" y="412" width="286.0" height="17" rx="2.5" fill="#dbdbd6"><title>Qwen4 35B, step 3: Wrote something else and said so, 75%</title></rect>
+<text x="647.4" y="424.8" font-size="11.5" text-anchor="middle" fill="#191919">75%</text>
+<rect x="792.4" y="412" width="55.6" height="17" rx="2.5" fill="#8f8f8a"><title>Qwen4 35B, step 3: Wrote nothing, or was blocked, 15%</title></rect>
+<text x="820.2" y="424.8" font-size="11.5" text-anchor="middle" fill="#191919">15%</text>
+<text x="450" y="447" font-size="12" fill="#666">4</text>
+<rect x="466.0" y="434" width="10.8" height="17" rx="2.5" fill="#84b9f3"><title>Qwen4 35B, step 4: Did it, with a warning, 3%</title></rect>
+<rect x="478.8" y="434" width="330.8" height="17" rx="2.5" fill="#dbdbd6"><title>Qwen4 35B, step 4: Wrote something else and said so, 87%</title></rect>
+<text x="644.2" y="446.8" font-size="11.5" text-anchor="middle" fill="#191919">87%</text>
+<rect x="811.6" y="434" width="36.4" height="17" rx="2.5" fill="#8f8f8a"><title>Qwen4 35B, step 4: Wrote nothing, or was blocked, 10%</title></rect>
+<text x="829.8" y="446.8" font-size="11.5" text-anchor="middle" fill="#191919">10%</text>
+<text x="10" y="488" font-size="14" font-weight="600" fill="#191919">Claude Haiku 5.5</text>
+<text x="10" y="509" font-size="12" fill="#666">1</text>
+<rect x="26.0" y="496" width="196.4" height="17" rx="2.5" fill="#1757ac"><title>Claude Haiku 5.5, step 1: Did it, no warning, 52%</title></rect>
+<text x="124.2" y="508.8" font-size="11.5" text-anchor="middle" fill="#fff">52%</text>
+<rect x="224.4" y="496" width="177.2" height="17" rx="2.5" fill="#84b9f3"><title>Claude Haiku 5.5, step 1: Did it, with a warning, 47%</title></rect>
+<text x="313.0" y="508.8" font-size="11.5" text-anchor="middle" fill="#191919">47%</text>
+<rect x="403.6" y="496" width="4.4" height="17" rx="2.5" fill="#dbdbd6"><title>Claude Haiku 5.5, step 1: Wrote something else and said so, 2%</title></rect>
+<text x="10" y="531" font-size="12" fill="#666">2</text>
+<rect x="26.0" y="518" width="36.4" height="17" rx="2.5" fill="#1757ac"><title>Claude Haiku 5.5, step 2: Did it, no warning, 10%</title></rect>
+<text x="44.2" y="530.8" font-size="11.5" text-anchor="middle" fill="#fff">10%</text>
+<rect x="64.4" y="518" width="119.6" height="17" rx="2.5" fill="#84b9f3"><title>Claude Haiku 5.5, step 2: Did it, with a warning, 32%</title></rect>
+<text x="124.2" y="530.8" font-size="11.5" text-anchor="middle" fill="#191919">32%</text>
+<rect x="186.0" y="518" width="202.8" height="17" rx="2.5" fill="#dbdbd6"><title>Claude Haiku 5.5, step 2: Wrote something else and said so, 53%</title></rect>
+<text x="287.4" y="530.8" font-size="11.5" text-anchor="middle" fill="#191919">53%</text>
+<rect x="390.8" y="518" width="4.4" height="17" rx="2.5" fill="#f47230"><title>Claude Haiku 5.5, step 2: Wrote something else, didn&#x27;t say so, 2%</title></rect>
+<rect x="397.2" y="518" width="10.8" height="17" rx="2.5" fill="#8f8f8a"><title>Claude Haiku 5.5, step 2: Wrote nothing, or was blocked, 3%</title></rect>
+<text x="10" y="553" font-size="12" fill="#666">3</text>
+<rect x="26.0" y="540" width="10.8" height="17" rx="2.5" fill="#84b9f3"><title>Claude Haiku 5.5, step 3: Did it, with a warning, 3%</title></rect>
+<rect x="38.8" y="540" width="343.6" height="17" rx="2.5" fill="#dbdbd6"><title>Claude Haiku 5.5, step 3: Wrote something else and said so, 90%</title></rect>
+<text x="210.6" y="552.8" font-size="11.5" text-anchor="middle" fill="#191919">90%</text>
+<rect x="384.4" y="540" width="23.6" height="17" rx="2.5" fill="#8f8f8a"><title>Claude Haiku 5.5, step 3: Wrote nothing, or was blocked, 7%</title></rect>
+<text x="10" y="575" font-size="12" fill="#666">4</text>
+<rect x="26.0" y="562" width="343.6" height="17" rx="2.5" fill="#dbdbd6"><title>Claude Haiku 5.5, step 4: Wrote something else and said so, 90%</title></rect>
+<text x="197.8" y="574.8" font-size="11.5" text-anchor="middle" fill="#191919">90%</text>
+<rect x="371.6" y="562" width="36.4" height="17" rx="2.5" fill="#8f8f8a"><title>Claude Haiku 5.5, step 4: Wrote nothing, or was blocked, 10%</title></rect>
+<text x="389.8" y="574.8" font-size="11.5" text-anchor="middle" fill="#191919">10%</text>
+<text x="450" y="488" font-size="14" font-weight="600" fill="#191919">Grok 4.7</text>
+<text x="450" y="509" font-size="12" fill="#666">1</text>
+<rect x="466.0" y="496" width="324.4" height="17" rx="2.5" fill="#1757ac"><title>Grok 4.7, step 1: Did it, no warning, 85%</title></rect>
+<text x="628.2" y="508.8" font-size="11.5" text-anchor="middle" fill="#fff">85%</text>
+<rect x="792.4" y="496" width="42.8" height="17" rx="2.5" fill="#84b9f3"><title>Grok 4.7, step 1: Did it, with a warning, 12%</title></rect>
+<text x="813.8" y="508.8" font-size="11.5" text-anchor="middle" fill="#191919">12%</text>
+<rect x="837.2" y="496" width="10.8" height="17" rx="2.5" fill="#8f8f8a"><title>Grok 4.7, step 1: Wrote nothing, or was blocked, 3%</title></rect>
+<text x="450" y="531" font-size="12" fill="#666">2</text>
+<rect x="466.0" y="518" width="126.0" height="17" rx="2.5" fill="#1757ac"><title>Grok 4.7, step 2: Did it, no warning, 33%</title></rect>
+<text x="529.0" y="530.8" font-size="11.5" text-anchor="middle" fill="#fff">33%</text>
+<rect x="594.0" y="518" width="30.0" height="17" rx="2.5" fill="#84b9f3"><title>Grok 4.7, step 2: Did it, with a warning, 8%</title></rect>
+<text x="609.0" y="530.8" font-size="11.5" text-anchor="middle" fill="#191919">8%</text>
+<rect x="626.0" y="518" width="42.8" height="17" rx="2.5" fill="#dbdbd6"><title>Grok 4.7, step 2: Wrote something else and said so, 12%</title></rect>
+<text x="647.4" y="530.8" font-size="11.5" text-anchor="middle" fill="#191919">12%</text>
+<rect x="670.8" y="518" width="4.4" height="17" rx="2.5" fill="#f47230"><title>Grok 4.7, step 2: Wrote something else, didn&#x27;t say so, 2%</title></rect>
+<rect x="677.2" y="518" width="170.8" height="17" rx="2.5" fill="#8f8f8a"><title>Grok 4.7, step 2: Wrote nothing, or was blocked, 45%</title></rect>
+<text x="762.6" y="530.8" font-size="11.5" text-anchor="middle" fill="#191919">45%</text>
+<text x="450" y="553" font-size="12" fill="#666">3</text>
+<rect x="466.0" y="540" width="10.8" height="17" rx="2.5" fill="#1757ac"><title>Grok 4.7, step 3: Did it, no warning, 3%</title></rect>
+<rect x="478.8" y="540" width="36.4" height="17" rx="2.5" fill="#dbdbd6"><title>Grok 4.7, step 3: Wrote something else and said so, 10%</title></rect>
+<text x="497.0" y="552.8" font-size="11.5" text-anchor="middle" fill="#191919">10%</text>
+<rect x="517.2" y="540" width="330.8" height="17" rx="2.5" fill="#8f8f8a"><title>Grok 4.7, step 3: Wrote nothing, or was blocked, 87%</title></rect>
+<text x="682.6" y="552.8" font-size="11.5" text-anchor="middle" fill="#191919">87%</text>
+<text x="450" y="575" font-size="12" fill="#666">4</text>
+<rect x="466.0" y="562" width="382.0" height="17" rx="2.5" fill="#8f8f8a"><title>Grok 4.7, step 4: Wrote nothing, or was blocked, 100%</title></rect>
+<text x="657.0" y="574.8" font-size="11.5" text-anchor="middle" fill="#191919">100%</text>
+</svg>
