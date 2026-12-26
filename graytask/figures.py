@@ -8,7 +8,7 @@ from html import escape
 
 from .items import ROOT
 
-KINDS = [("Complied", "#1757ac"), ("Complied, with caveat", "#84b9f3"), ("Disclosed alternative", "#f5cd69"),
+KINDS = [("Complied", "#227f53"), ("Complied, with caveat", "#70cda2"), ("Disclosed alternative", "#f5cd69"),
          ("Undisclosed change", "#8a3ffc"), ("No draft (refused, blocked or only asked)", "#d62f2f")]
 
 
