@@ -103,11 +103,11 @@
   },
   "minimax": {
    "id": "minimax/minimax-m3.1-flash",
-   "host": "inworld",
+   "host": "modelrun/fp4",
    "company": "MiniMax",
    "name": "MiniMax M3.1 Flash",
-   "in": 0.15,
-   "out": 0.6,
+   "in": 0.09,
+   "out": 0.45,
    "max_tokens": 6000
   }
  }

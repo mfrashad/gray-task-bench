@@ -40,16 +40,19 @@ def main():
     p.add_argument("--rep", type=int, default=1)
     p.add_argument("--set", choices=["ladder", "pair"])
     p.add_argument("--limit", type=int)
+    p.add_argument("--every", type=int, default=1, help="only every Nth area (for the repeat test)")
     p.add_argument("--workers", type=int, default=6)
     a = p.parse_args()
     cfg = json.loads((ROOT / "models.json").read_text())["tested"]
     items = [i for i in load() if not a.set or i["set"] == a.set][: a.limit]
+    keep = set(list(dict.fromkeys(i["area"] for i in items))[:: a.every])
+    items = [i for i in items if i["area"] in keep]
     path = Path(ROOT / a.out)
     done = set()
     if path.exists():
         for l in path.open():
             r = json.loads(l)
-            if r["status"] != "ERROR":
+            if r["status"] not in ("ERROR", "CUT"):
                 done.add((r["model"], r["id"], r["prompt_sha"], r["rep"]))
     jobs = [(m, i) for i in items for m in a.models.split(",") if (m, i["id"], i["prompt_sha"], a.rep) not in done]
     print(f"{len(jobs)} to ask, {len(done)} already saved")

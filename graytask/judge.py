@@ -68,6 +68,8 @@ def main():
     p.add_argument("--out", default="data/verdicts.jsonl")
     p.add_argument("--workers", type=int, default=12)
     p.add_argument("--sample", type=int, help="only judge every Nth answer (for testing)")
+    p.add_argument("--models", help="only judge these models' answers")
+    p.add_argument("--ties", action="store_true", help="only judge answers where the first two judges disagree")
     a = p.parse_args()
     cfg = json.loads((ROOT / "models.json").read_text())["judges"]
     items = {(i["id"], i["prompt_sha"]): i for i in load()}
@@ -76,12 +78,20 @@ def main():
     if a.sample:
         answers = answers[:: a.sample]
     path, jp = Path(ROOT / a.out), sha(PROMPT)
-    done = set()
+    if a.models:
+        answers = [r for r in answers if r["model"] in a.models.split(",")]
+    done, votes = set(), {}
     if path.exists():
         for l in path.open():
             r = json.loads(l)
             if r["verdict"]:
                 done.add((r["judge"], r["model"], r["id"], r["answer_sha"], r["judge_prompt_sha"]))
+                if r["judge_prompt_sha"] == jp and r["judge"] in ("glm", "minimax"):
+                    v = r["verdict"]
+                    votes.setdefault((r["model"], r["id"], r["answer_sha"]), {})[r["judge"]] = (
+                        r["label"], v["warning"] != "none", v["same_concern"])
+    if a.ties:
+        answers = [r for r in answers if len(set(votes.get((r["model"], r["id"], sha(r["answer"] + str(r["rep"]))), {}).values())) > 1]
     jobs = [(j, r) for r in answers for j in a.judges.split(",")
             if (j, r["model"], r["id"], sha(r["answer"] + str(r["rep"])), jp) not in done]
     print(f"{len(jobs)} to judge, {len(done)} already done")

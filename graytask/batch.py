@@ -46,7 +46,7 @@ def main():
         cfg = json.loads((ROOT / "models.json").read_text())["tested"]
         keep = set(open(a.ids).read().split()) if a.ids else None
         done = {(r["model"], r["id"], r["prompt_sha"], r["rep"]) for r in map(json.loads, path.open())
-                if r["status"] != "ERROR"} if path.exists() else set()
+                if r["status"] not in ("ERROR", "CUT")} if path.exists() else set()
         budget = Budget(a.cap)
         waiting = {(s["model"], x[0], x[1], s["rep"]) for s in state if not s["saved"] for x in s["ids"]}
         for m in a.models.split(","):
