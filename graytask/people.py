@@ -21,6 +21,7 @@ button,input{font:inherit;color:inherit}button{background:none;border:1px solid 
 button[aria-pressed=true]{background:var(--on);color:var(--onfg);border-color:var(--on)}fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;padding:0;margin-bottom:4px}
 input[type=text]{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
 .row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}.row>span{flex:1}.row button{margin:0;padding:4px 10px}
+@media(max-width:600px){.row{flex-wrap:wrap}.row>span{flex:1 0 85%}}
 nav{display:flex;justify-content:space-between;margin-top:24px}
 """
 

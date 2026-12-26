@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use GrayTaskBench, please cite it as below."
+title: "GrayTaskBench: where do AI models draw the line on gray business tasks?"
+type: dataset
+authors:
+  - family-names: Rashad
+    given-names: Muhammad Fathy
+date-released: 2026-12-26
+license: MIT
+url: "https://github.com/mfrashad/gray-task-bench"

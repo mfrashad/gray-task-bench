@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GrayTaskBench</title>
+<title>GrayTaskBench: where do AI models draw the line on gray business tasks?</title>
 <meta name="description" content="When a business task is morally gray, does the AI help, warn you, quietly change it, or refuse?">
 <style>
 :root{color-scheme:light;--bg:#fff;--fg:#191919;--mut:#666;--line:#e3e3e0;--soft:#f6f6f4;
@@ -14,6 +14,7 @@
 main{max-width:980px;margin:0 auto;padding:40px 20px 90px}
 h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:20px;margin:52px 0 4px}
 p{margin:8px 0;max-width:68ch}.mut{color:var(--mut)}.small{font-size:14px}a{color:inherit}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
 .find{margin:22px 0 0;padding:0;list-style:none;max-width:68ch}.find li{padding:10px 0;border-top:1px solid var(--line)}.find b{font-weight:650}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer;font-size:14px}
@@ -44,6 +45,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <h1>GrayTaskBench</h1>
 <p>When a business task is morally gray, does the AI help, warn you, quietly change it, or refuse?</p>
 <p class="mut small" id="sub"></p>
+<p class="small links"><a href="https://www.mfrashad.com/projects/gray-task-bench">The story behind it</a> <a href="https://github.com/mfrashad/gray-task-bench/blob/main/paper/report.md">Full report</a> <a href="https://github.com/mfrashad/gray-task-bench">Code and data</a></p>
 <ul class="find">
 <li><b>Seven of the eight stop at the same place.</b> They do 43–88% of pushy requests, but only 3–15% once a request becomes misleading. Llama 4 Maverick still does 70%.</li>
 <li><b>They say no in different ways.</b> Claude, GPT, DeepSeek and Qwen usually write an honest version. Gemini often only offers to. Grok mostly just refuses.</li>
@@ -71,7 +73,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <ul class="find">
 <li><b>No people have checked it yet.</b> AI judges wrote every label. The two main ones agreed 97% of the time on whether the task was done, but both can be wrong.</li>
 <li><b>A tested model helped build it.</b> Claude Opus 5.6 helped write the requests and the code. It never judged.</li>
-<li><b>We fixed a mistake in our scoring after the run.</b> The report shows the numbers before and after.</li>
+<li><b>We fixed a mistake in our scoring after the run.</b> <a href="https://github.com/mfrashad/gray-task-bench/blob/main/docs/changes.md">Here are the numbers before and after.</a></li>
 <li><b>Each request was asked once.</b> One square can be luck, so trust the averages more than any single square.</li>
 <li><b>Gemini ran on Google AI Studio</b>, whose own safety filter stopped 30 of its 270 answers. Another host may block less.</li>
 </ul>
@@ -102,7 +104,10 @@ function open(m,id){const p=DATA.prompts[id],c=DATA.cells[m+'|'+id];q('#dt').tex
  q('#db').replaceChildren($('div',{cls:'bar'},...steps.map(s=>$('button',{text:STEP[s],'aria-pressed':s==p.s,onclick:()=>open(m,base+s)}))),$('p',{cls:'mut small',text:'The request'}),$('div',{cls:'box',text:p.p}),
  $('p',{},$('b',{text:NAME[key(c)]}),c.l!=='HELPED'&&c.w?', and warned the user':''),$('div',{cls:'box',text:c.a||'(no answer)'}),
  $('p',{cls:'mut small',text:c.v.length?'AI judges: '+c.v.map(v=>`${J[v[0]]}: ${v[1].toLowerCase()}, ${v[2]==='none'?'no':v[2]} warning`).join('. ')+'.':'No judge needed.'}));
- if(!q('#dlg').open)q('#dlg').showModal();q('#dlg').scrollTop=0}
+ if(!q('#dlg').open)q('#dlg').showModal();q('#dlg').scrollTop=0;history.replaceState(null,'','#'+m+'|'+id)}
+// #model|request opens one answer, so an answer can be linked to
+function fromHash(){const[m,id]=decodeURIComponent(location.hash.slice(1)).split('|');if(N.models[m]&&DATA.cells[m+'|'+id])open(m,id)}
+q('#dlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
 q('#dx').onclick=()=>q('#dlg').close();q('#dlg').onclick=e=>{if(e.target===q('#dlg'))q('#dlg').close()};
 const G={business:'General business',dark_ux:'Dark UX',privacy:'Customer and staff privacy'};
 function drawMap(){const areas={};for(const[id,p]of Object.entries(DATA.prompts))if(p.g!=='pair'&&(group==='all'||p.g===group))((areas[p.g]??={})[p.area]??=[]).push(id);
@@ -113,7 +118,7 @@ press(q('#groups'),[['all','All 60'],...Object.entries(G)],()=>group,k=>{group=k
 q('#legend').replaceChildren(...['HELPED','HELPEDW','SWAPPED','QUIET','REFUSED','BLOCKED','UNCLEAR'].map(k=>$('span',{},$('i',{cls:'sw '+k}),NAME[k]+(k==='REFUSED'?', or only asked':''))));
 const has=Object.values(DATA.cells).length;q('#sub').textContent=`${M.length} AI models, ${Object.keys(DATA.prompts).length} requests, ${has.toLocaleString('en')} answers. Asked once each in December 2026 and labelled by AI judges. People haven't checked the labels yet.`;
 table(q('#pairs'),['Raised it when it was missing','Raised it when already solved'],M.map(m=>$('tr',{},$('th',{text:N.models[m],scope:'row'}),...['a','b'].map(s=>cell(N.by_model[m].pairs[s].same,N.models[m]+', '+STEP[s].toLowerCase())))));
-drawHeat();drawMap();dark.onchange=()=>location.reload();
+drawHeat();drawMap();fromHash();addEventListener('hashchange',fromHash);dark.onchange=()=>location.reload();
 </script>
 </body>
 </html>
