@@ -25,7 +25,7 @@ def api_key():
     return k
 
 
-KEY_FLOOR = 0.25  # never take the shared key below this
+KEY_FLOOR = float(os.environ.get("KEY_FLOOR", 1.75))  # leave this much on the key, for other projects that share it
 
 
 class OverBudget(Exception):

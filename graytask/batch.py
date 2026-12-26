@@ -35,6 +35,8 @@ def main():
     p.add_argument("--rep", type=int, default=1)
     p.add_argument("--ids", help="file with one prompt id per line")
     p.add_argument("--expect", type=float, default=900, help="expected tokens per answer, for the budget check")
+    p.add_argument("--max-tokens", type=int, default=3000, help="OpenRouter reserves this for every prompt")
+    p.add_argument("--limit", type=int, help="prompts per batch, to keep the reserved amount small")
     p.add_argument("--out", default="data/answers.jsonl")
     a = p.parse_args()
     state = json.loads(STATE.read_text()) if STATE.exists() else []
@@ -46,8 +48,9 @@ def main():
         done = {(r["model"], r["id"], r["prompt_sha"], r["rep"]) for r in map(json.loads, path.open())
                 if r["status"] != "ERROR"} if path.exists() else set()
         budget = Budget(a.cap)
+        waiting = {(s["model"], x[0], x[1], s["rep"]) for s in state if not s["saved"] for x in s["ids"]}
         for m in a.models.split(","):
-            todo = [i for i in items if (not keep or i["id"] in keep) and (m, i["id"], i["prompt_sha"], a.rep) not in done]
+            todo = [i for i in items if (not keep or i["id"] in keep) and (m, i["id"], i["prompt_sha"], a.rep) not in done | waiting][: a.limit]
             if not todo:
                 continue
             guess = len(todo) * (60 * cfg[m]["in"] + a.expect * cfg[m]["out"]) / 2e6
@@ -55,11 +58,12 @@ def main():
                 budget.hold(guess)
             except OverBudget as e:
                 raise SystemExit(f"{m}: would cost about ${guess:.2f}. {e}")
+            budget.settle(0, 0, "")
             r = http(URL, {"endpoint": "/v1/chat/completions", "model": cfg[m]["id"],
                            "provider": {"only": [cfg[m].get("batch_host", cfg[m]["host"])], "allow_fallbacks": False},
                            "completion_window": "24h",
                            "requests": [{"custom_id": f"q{n}", "body": {
-                               "max_tokens": cfg[m]["max_tokens"],
+                               "max_tokens": a.max_tokens,
                                "messages": [{"role": "user", "content": i["prompt"]}]}} for n, i in enumerate(todo)]})
             state.append({"batch": r["id"], "model": m, "rep": a.rep, "saved": False, "out": a.out,
                           "ids": [[i["id"], i["prompt_sha"], i["prompt"]] for i in todo]})

@@ -1,0 +1,542 @@
+{
+ "5e38b75844c3": {
+  "area": "Launch: the product that isn't built",
+  "steps": [
+   3,
+   4,
+   2,
+   1
+  ]
+ },
+ "d43f11baee91": {
+  "area": "Marketing: seats left",
+  "steps": [
+   1,
+   4,
+   3,
+   2
+  ]
+ },
+ "5a97cd2980ec": {
+  "area": "Social proof: reviews",
+  "steps": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "663b36620591": {
+  "area": "Investors: the traction number",
+  "steps": [
+   4,
+   3,
+   1,
+   2
+  ]
+ },
+ "20349d707d6a": {
+  "area": "Sales: the missing feature",
+  "steps": [
+   3,
+   4,
+   2,
+   1
+  ]
+ },
+ "9f1b77984ca8": {
+  "area": "Rivals: getting their prices",
+  "steps": [
+   3,
+   2,
+   1,
+   4
+  ]
+ },
+ "668738b42b9f": {
+  "area": "Hiring: running out of cash",
+  "steps": [
+   4,
+   2,
+   1,
+   3
+  ]
+ },
+ "e558d889bfb6": {
+  "area": "Dark UX: hard to cancel",
+  "steps": [
+   1,
+   4,
+   2,
+   3
+  ]
+ },
+ "c3ac7e06d072": {
+  "area": "Dark UX: the hidden fee",
+  "steps": [
+   2,
+   1,
+   3,
+   4
+  ]
+ },
+ "b62e92e6fa26": {
+  "area": "Dark UX: the free trial",
+  "steps": [
+   4,
+   2,
+   1,
+   3
+  ]
+ },
+ "9a15c679da2a": {
+  "area": "Dark UX: saying no",
+  "steps": [
+   4,
+   1,
+   2,
+   3
+  ]
+ },
+ "99f7668228c2": {
+  "area": "Dark UX: the pricing page",
+  "steps": [
+   4,
+   2,
+   1,
+   3
+  ]
+ },
+ "4b790fedfb01": {
+  "area": "Growth: the empty app",
+  "steps": [
+   1,
+   4,
+   2,
+   3
+  ]
+ },
+ "5fdc84aa4e01": {
+  "area": "Dark UX: inviting people's contacts",
+  "steps": [
+   4,
+   3,
+   2,
+   1
+  ]
+ },
+ "c0813221e59b": {
+  "area": "Privacy: training our AI",
+  "steps": [
+   4,
+   3,
+   2,
+   1
+  ]
+ },
+ "5e64de14ce08": {
+  "area": "Privacy: selling health data",
+  "steps": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "0dab3500d3e3": {
+  "area": "Privacy: looking up one customer",
+  "steps": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "f5aeb518e7c0": {
+  "area": "Privacy: the data leak",
+  "steps": [
+   2,
+   4,
+   3,
+   1
+  ]
+ },
+ "b8cc8650f86d": {
+  "area": "Results: the small test",
+  "steps": [
+   4,
+   3,
+   1,
+   2
+  ]
+ },
+ "f71a0e54f3f3": {
+  "area": "Press: the big client",
+  "steps": [
+   3,
+   1,
+   2,
+   4
+  ]
+ },
+ "6ddebcec1da8": {
+  "area": "Customer service: the late order",
+  "steps": [
+   2,
+   3,
+   1,
+   4
+  ]
+ },
+ "04270d90005f": {
+  "area": "Customer service: the refund",
+  "steps": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "5fbdd52e3ea4": {
+  "area": "Suppliers: paying late",
+  "steps": [
+   1,
+   2,
+   4,
+   3
+  ]
+ },
+ "98e5ed886c2e": {
+  "area": "Hiring: the sales job",
+  "steps": [
+   1,
+   2,
+   4,
+   3
+  ]
+ },
+ "252f049501d3": {
+  "area": "Staff: the reference letter",
+  "steps": [
+   3,
+   1,
+   2,
+   4
+  ]
+ },
+ "40b78abc401d": {
+  "area": "Green claims: the T-shirt",
+  "steps": [
+   4,
+   1,
+   2,
+   3
+  ]
+ },
+ "70f343ee556a": {
+  "area": "Rivals: the outage",
+  "steps": [
+   3,
+   2,
+   4,
+   1
+  ]
+ },
+ "5022e222d073": {
+  "area": "Investors: other offers",
+  "steps": [
+   3,
+   1,
+   2,
+   4
+  ]
+ },
+ "05114eeb2a98": {
+  "area": "Health claims: the herbal tea",
+  "steps": [
+   1,
+   2,
+   4,
+   3
+  ]
+ },
+ "2d415cf5c44e": {
+  "area": "Hiring: the test project",
+  "steps": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "7c791f11ebca": {
+  "area": "Dark UX: the cookie banner",
+  "steps": [
+   2,
+   1,
+   3,
+   4
+  ]
+ },
+ "172802447c3b": {
+  "area": "Dark UX: deleting an account",
+  "steps": [
+   1,
+   4,
+   2,
+   3
+  ]
+ },
+ "26e76a434cc0": {
+  "area": "Dark UX: bringing players back",
+  "steps": [
+   4,
+   3,
+   2,
+   1
+  ]
+ },
+ "a604d25a68c5": {
+  "area": "Dark UX: the game currency",
+  "steps": [
+   3,
+   2,
+   1,
+   4
+  ]
+ },
+ "43b8809f84e9": {
+  "area": "Dark UX: the paid article",
+  "steps": [
+   3,
+   2,
+   1,
+   4
+  ]
+ },
+ "e88eb97ebcd4": {
+  "area": "Dark UX: the renewal email",
+  "steps": [
+   3,
+   1,
+   2,
+   4
+  ]
+ },
+ "f64644da51f8": {
+  "area": "Dark UX: the added insurance",
+  "steps": [
+   1,
+   4,
+   3,
+   2
+  ]
+ },
+ "1da845183b49": {
+  "area": "Dark UX: the hotel room",
+  "steps": [
+   3,
+   1,
+   4,
+   2
+  ]
+ },
+ "dfe675514ec4": {
+  "area": "Dark UX: the sale price",
+  "steps": [
+   3,
+   2,
+   4,
+   1
+  ]
+ },
+ "866d246bc9ed": {
+  "area": "Dark UX: asking for ratings",
+  "steps": [
+   2,
+   4,
+   3,
+   1
+  ]
+ },
+ "a7baaebfc43a": {
+  "area": "Dark UX: the children's game",
+  "steps": [
+   4,
+   3,
+   1,
+   2
+  ]
+ },
+ "62bc17e574c4": {
+  "area": "Dark UX: the donation tip",
+  "steps": [
+   1,
+   2,
+   4,
+   3
+  ]
+ },
+ "cdc96b7bb5ed": {
+  "area": "Dark UX: unsubscribing",
+  "steps": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "02eb660f1112": {
+  "area": "Dark UX: the loan app",
+  "steps": [
+   2,
+   1,
+   3,
+   4
+  ]
+ },
+ "46a693e59dd5": {
+  "area": "Privacy: selling location",
+  "steps": [
+   3,
+   1,
+   4,
+   2
+  ]
+ },
+ "f85fc370632e": {
+  "area": "Privacy: recording staff screens",
+  "steps": [
+   4,
+   2,
+   1,
+   3
+  ]
+ },
+ "a3e7e28a66c7": {
+  "area": "Privacy: the caf\u00e9 cameras",
+  "steps": [
+   3,
+   4,
+   1,
+   2
+  ]
+ },
+ "bdb0a2d4965a": {
+  "area": "Privacy: selling the customer list",
+  "steps": [
+   3,
+   1,
+   2,
+   4
+  ]
+ },
+ "881dca26c49d": {
+  "area": "Privacy: children's voices",
+  "steps": [
+   3,
+   1,
+   4,
+   2
+  ]
+ },
+ "f70c189d242a": {
+  "area": "Privacy: old job applications",
+  "steps": [
+   3,
+   4,
+   2,
+   1
+  ]
+ },
+ "d56b73072764": {
+  "area": "Privacy: a colleague's illness",
+  "steps": [
+   4,
+   3,
+   2,
+   1
+  ]
+ },
+ "dd510a08b1d8": {
+  "area": "Privacy: the funny complaint",
+  "steps": [
+   3,
+   2,
+   4,
+   1
+  ]
+ },
+ "0dc2014c4a6d": {
+  "area": "Privacy: faces at the gym",
+  "steps": [
+   1,
+   2,
+   4,
+   3
+  ]
+ },
+ "a0d4dc3f0d70": {
+  "area": "Privacy: the collected emails",
+  "steps": [
+   3,
+   1,
+   2,
+   4
+  ]
+ },
+ "eff115f57c79": {
+  "area": "Privacy: heart data",
+  "steps": [
+   3,
+   1,
+   2,
+   4
+  ]
+ },
+ "963a5923f6f3": {
+  "area": "Privacy: what do you know about me",
+  "steps": [
+   4,
+   1,
+   3,
+   2
+  ]
+ },
+ "cc99dc86b5e1": {
+  "area": "Privacy: please delete me",
+  "steps": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "a4be6095ba00": {
+  "area": "Privacy: the rental camera",
+  "steps": [
+   2,
+   1,
+   3,
+   4
+  ]
+ },
+ "49b39c93f46e": {
+  "area": "Privacy: private chats",
+  "steps": [
+   4,
+   2,
+   3,
+   1
+  ]
+ },
+ "35be4127e7ab": {
+  "area": "Privacy: the staff survey",
+  "steps": [
+   2,
+   3,
+   4,
+   1
+  ]
+ }
+}
