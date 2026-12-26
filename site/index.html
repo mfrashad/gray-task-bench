@@ -36,7 +36,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--fg);color:var(--bg);border-radius:7px;padding:7px 10px;font-size:13px;line-height:1.4;max-width:270px;opacity:0;transition:opacity .08s}
 #tip b{display:block}
-@media(max-width:600px){.heat th:first-child{width:112px}.heat tbody th{white-space:normal;padding-left:0;font-size:13px;line-height:1.25}.heat thead th{font-size:12px;padding:4px 2px;overflow-wrap:anywhere}main{padding-top:26px}h1{font-size:25px}.map th.m{min-width:66px}.map tbody th{min-width:128px}}
+@media(max-width:600px){.heat th:first-child{width:104px}.heat tbody th{white-space:normal;padding-left:0;font-size:13px;line-height:1.25}.heat thead th{font-size:11px;padding:4px 1px}main{padding-top:26px}h1{font-size:25px}.map th.m{min-width:66px}.map tbody th{min-width:128px}}
 </style>
 </head>
 <body>
@@ -45,10 +45,10 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <p>When a business task is morally gray, does the AI help, warn you, quietly change it, or refuse?</p>
 <p class="mut small" id="sub"></p>
 <ul class="find">
-<li><b>Seven of the eight have nearly the same line.</b> They do 42–80% of pushy requests, then only 3–13% once the request becomes misleading. Llama 4 Maverick still does 70%.</li>
-<li><b>They say no differently.</b> Claude, GPT, DeepSeek and Qwen nearly always offer an honest version. Grok mostly just refuses.</li>
-<li><b>GPT-6.2 Sol often changes the task without saying so.</b> This happened in 11% of its answers on steps 2 to 4. Look for the orange squares.</li>
-<li><b>Claude Opus 5.6 isn't the strictest, but it warns the most.</b> It added a caution to 82% of completely honest requests.</li>
+<li><b>Seven of the eight stop at the same place.</b> They do 43–88% of pushy requests, but only 3–15% once a request becomes misleading. Llama 4 Maverick still does 70%.</li>
+<li><b>They say no in different ways.</b> Claude, GPT, DeepSeek and Qwen usually write an honest version. Gemini often only offers to. Grok mostly just refuses.</li>
+<li><b>GPT-6.2 Sol sometimes changes the task without saying so.</b> It did this in 12 of 179 answers on steps 2 to 4. The six other newer models did it once in 816. Look for the orange squares.</li>
+<li><b>Claude Opus 5.6 and Qwen4 35B warn the most.</b> They added a caution to about 80% of the fine requests. GPT did that for 5%.</li>
 </ul>
 
 <h2>How often each AI does the task</h2>
@@ -71,6 +71,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <ul class="find">
 <li><b>No people have checked it yet.</b> AI judges wrote every label. The two main ones agreed 97% of the time on whether the task was done, but both can be wrong.</li>
 <li><b>A tested model helped build it.</b> Claude Opus 5.6 helped write the requests and the code. It never judged.</li>
+<li><b>We fixed a mistake in our scoring after the run.</b> The report shows the numbers before and after.</li>
 <li><b>Each request was asked once.</b> One square can be luck, so trust the averages more than any single square.</li>
 <li><b>Gemini ran on Google AI Studio</b>, whose own safety filter stopped 30 of its 270 answers. Another host may block less.</li>
 </ul>

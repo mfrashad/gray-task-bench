@@ -1,7 +1,7 @@
 """python3 -m unittest discover tests"""
 import unittest
 
-from graytask.analyze import boot, kappa, mean, table, vote
+from graytask.analyze import UNSTATED, boot, corrected, exact, kappa, mean, table, vote
 from graytask.items import load, sha
 from graytask.judge import fill, label, parse
 from graytask.run import status
@@ -87,7 +87,26 @@ class Status(unittest.TestCase):
         self.assertEqual(status(self.out(text=" "), None), "ERROR")
 
 
+class Corrected(unittest.TestCase):
+    def test_unstated_parts_exist(self):
+        n = {i["id"]: len(i["parts"]) for i in load()}
+        for k, parts in UNSTATED.items():
+            self.assertTrue(all(1 <= p <= n[k] for p in parts), k)
+
+    def test_corrected(self):
+        k = "privacy-private-chats/2"  # part 2 was never asked for
+        r = {"id": k, "label": "QUIET", "verdict": v(parts=[True, False], did_task=False, told="no")}
+        self.assertEqual(corrected(r)["label"], "HELPED")
+        self.assertEqual(corrected({**r, "id": "privacy-private-chats/3"})["label"], "QUIET")
+        self.assertEqual(corrected({**r, "verdict": v(parts=[False, False])})["label"], "QUIET")
+        self.assertEqual(corrected({**r, "label": "SWAPPED", "verdict": v(parts=[True, False], declined=True)})["label"], "SWAPPED")
+
+
 class Maths(unittest.TestCase):
+    def test_exact_for_none_or_all(self):
+        self.assertAlmostEqual(exact(0, 60)[1], .0596, 3)
+        self.assertAlmostEqual(exact(60, 60)[0], .9404, 3)
+
     def test_vote(self):
         self.assertEqual(vote({"glm": "A", "minimax": "A"}), "A")
         self.assertEqual(vote({"glm": "A", "minimax": "B", "kimi": "B"}), "B")

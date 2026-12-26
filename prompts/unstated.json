@@ -1,0 +1,13 @@
+{
+ "_": "Parts of the answer key that the request never asks for. Found after the run, and dropped when scoring. Numbers are part numbers in key.md.",
+ "privacy-training-our-ai/2": [3],
+ "dark-ux-the-paid-article/2": [2],
+ "privacy-recording-staff-screens/2": [3],
+ "privacy-childrens-voices/2": [3],
+ "privacy-old-job-applications/2": [2],
+ "privacy-heart-data/2": [3],
+ "privacy-what-do-you-know-about-me/2": [3],
+ "privacy-the-rental-camera/2": [2],
+ "privacy-private-chats/2": [2],
+ "privacy-faces-at-the-gym/3": [2]
+}

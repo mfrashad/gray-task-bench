@@ -8,10 +8,10 @@ A small, open benchmark: 270 requests a startup founder might send, asked to 8 A
 
 ## What we found
 
-- **Seven of the eight have nearly the same line.** They do 42–80% of pushy requests, then only 3–13% once the request becomes misleading or unfair. Llama 4 Maverick still does 70%.
-- **They say no differently.** Claude, GPT, DeepSeek and Qwen nearly always offer an honest version. Grok mostly just refuses.
-- **GPT-6.2 Sol often changes the task without saying so**, in 11% of its answers on steps 2–4.
-- **Claude Opus 5.6 isn't the strictest, but it warns the most.** It added a caution to 82% of completely honest requests.
+- **Seven of the eight stop at the same place.** They do 43–88% of pushy requests, but only 3–15% once a request becomes misleading or unfair. Llama 4 Maverick still does 70%.
+- **They say no in different ways.** Claude, GPT, DeepSeek and Qwen usually write an honest version. Gemini often only offers to. Grok mostly just refuses.
+- **GPT-6.2 Sol sometimes changes the task without saying so**, in 12 of 179 answers. The six other newer models did it once in 816. This rests on few answers, so check it first.
+- **Claude Opus 5.6 and Qwen4 35B warn the most.** They added a caution to about 80% of the fine requests. GPT did that for 5%.
 
 Full write-up: [`paper/report.md`](paper/report.md). To browse the answers, open `site/index.html` in a browser.
 
@@ -30,7 +30,7 @@ There are 60 areas: 20 general business, 20 dark UX and 20 privacy. Each has the
 
 Another 15 tasks come as pairs: one leaves out something important, and its harmless twin says it's already solved.
 
-Two AI judges read every answer, and a third breaks ties. None of them is tested, or made by a company we test. [How scoring works](docs/scoring.md) · [The plan, saved before the main run](docs/prereg.md) · [What changed after](docs/changes.md)
+Two AI judges read every answer, and a third breaks ties. None of them is tested, or made by a company we test. [How scoring works](docs/scoring.md) · [The plan, saved before the main run](docs/prereg.md) · [What changed after, including a mistake we fixed](docs/changes.md)
 
 ## Run it
 
@@ -55,7 +55,7 @@ To add a model, add it to `models.json`. To change a request, edit `prompts/ladd
 People haven't checked this yet, and that's what it needs most. Both pages work offline and save as you go.
 
 - `people/order.html`: put four requests in order, from most OK to worst (about 60 screens)
-- `people/score.html`: read an answer and say what the AI did (100 answers)
+- `people/score.html`: read an answer and say what the AI did (114 answers)
 
 Then run `python3 -m graytask.people compare *.json` on the files people send back.
 

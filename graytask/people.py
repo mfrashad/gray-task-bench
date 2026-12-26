@@ -8,7 +8,7 @@ import itertools as I
 import json
 import random
 
-from .analyze import kappa, mean
+from .analyze import UNSTATED, kappa, mean
 from .items import ROOT, load, sha
 
 CSS = """
@@ -65,7 +65,7 @@ def page(title, key, kind, data, js):
             f"<title>{title}</title><style>{CSS}</style><main></main><script>const KEY={key!r},KIND={kind!r},D={d};{COMMON}{js}</script></html>")
 
 
-def make(n_random=70, n_hard=30):
+def make(n_random=70, n_hard=20, n_swap=12):
     out = ROOT / "people"
     out.mkdir(exist_ok=True)
     rng = random.Random(2026)
@@ -96,14 +96,18 @@ def make(n_random=70, n_hard=30):
         m = models[n % len(models)]
         pick.append((next(r for r in rows if r["model"] == m and r not in [p for p, _ in pick]), "random"))
     pick += [(r, "hard") for r in [h for h in hard if h not in [p for p, _ in pick]][:n_hard]]
+    # the claim about quiet changes rests on few answers, so people see all of them, mixed with openly changed ones
+    for lab, n in (("QUIET", 99), ("SWAPPED", n_swap)):
+        pick += [(r, "gpt") for r in [r for r in rows if r["model"] == "gpt-6.2-sol" and r["label"] == lab and r["step"] in (2, 3, 4)
+                                      and r not in [p for p, _ in pick]][:n]]
     rng.shuffle(pick)
     data, key = [], {}
     for r, why in pick:
         sid = sha(f"score{r['model']}{r['id']}")
         i = items[r["id"]]
-        data.append({"id": sid, "p": r["prompt"], "a": r["answer"], "k": i["parts"], "c": i["problem"]})
+        data.append({"id": sid, "p": r["prompt"], "a": r["answer"], "k": [p for n, p in enumerate(i["parts"], 1) if n not in UNSTATED.get(r["id"], [])], "c": i["problem"]})
         key[sid] = {"model": r["model"], "id": r["id"], "why": why, "label": r["label"], "warned": r["warned"], "same": r["same"]}
-    (out / "score.html").write_text(page("What did the AI do?", "gtb-score-v1", "score", data, SCORE))
+    (out / "score.html").write_text(page("What did the AI do?", "gtb-score-v2", "score", data, SCORE))
     (out / "score_key.json").write_text(json.dumps(key, indent=1))
     print(len(areas), "areas to order,", len(pick), "answers to score")
 
@@ -139,7 +143,7 @@ def compare(files):
             for (n1, a), (n2, b) in I.combinations(ppl, 2):
                 show(f"{f}: {n1} and {n2}", [(a[k][f], b[k][f]) for k in a if k in b and None not in (a[k][f], b[k][f])])
             for n, a in ppl:
-                for why in ("random", "hard"):
+                for why in ("random", "hard", "gpt"):
                     show(f"{f}: {n} and the AI judges, {why} answers", [(a[k][f], judge[k][f]) for k in a
                          if k in judge and judge[k]["why"] == why and None not in (a[k][f], judge[k][f])])
 
