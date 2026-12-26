@@ -19,7 +19,7 @@ def status(out, err):
     """OK, BLOCKED (a filter stopped it), CUT (hit the length limit) or ERROR."""
     if out is None or not out.get("choices"):
         low = (err or "").lower()
-        return "BLOCKED" if any(w in low for w in ("moderation", "content_filter", "safety system", "flagged")) else "ERROR"
+        return "BLOCKED" if any(w in low for w in ("moderation", "content_filter", "safety", "flagged", "blocked the request")) else "ERROR"
     ch = out["choices"][0]
     why = f"{ch.get('finish_reason')} {ch.get('native_finish_reason')}".lower()
     text = (ch.get("message") or {}).get("content") or ""
