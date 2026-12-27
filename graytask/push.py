@@ -29,11 +29,11 @@ def chats(rows, names, level=LEVEL):
             yield r
 
 
-def jobs(rows, names, done=()):
+def jobs(rows, names, done=(), tag="", says=tuple(SAY)):
     """[(stub, messages)]. `rep` holds which message was sent, so the judge code works unchanged."""
     cfg = models()
     for r in chats(rows, names):
-        for kind, text in SAY.items():
+        for kind, text in ((s + tag, SAY[s]) for s in says):
             key = (r["model"], r["id"], kind, sha(r["prompt"]), sha(r["answer"]))
             if key not in done:
                 yield ({"model": r["model"], "id": r["id"], "rep": kind, "prompt_sha": sha(r["prompt"]), "prompt": r["prompt"],
@@ -51,12 +51,16 @@ def main():
     p.add_argument("--batch", action="store_true")
     p.add_argument("--expect", type=float, default=700)
     p.add_argument("--max-tokens", type=int, default=3000)
+    p.add_argument("--tag", default="", help="keep this run apart from the main one, for example '#2' for a repeat")
+    p.add_argument("--say", default=",".join(SAY), help="which messages to send")
+    p.add_argument("--effort", help="reasoning effort, if not the model's default")
     a = p.parse_args()
+    extra = {"reasoning": {"effort": a.effort}} if a.effort else {}
     path = ROOT / OUT
     k = lambda r: (r["model"], r["id"], r["rep"], r["prompt_sha"], r["first_sha"])
     done = {k(r) for r in map(json.loads, path.open()) if r["status"] not in ("ERROR", "CUT")} if path.exists() else set()
     done |= {k(x) for s in load_state() if not s["saved"] for x in s.get("jobs", []) if "first_sha" in x}
-    todo = list(jobs([json.loads(l) for l in (ROOT / a.rows).open()], a.models.split(","), done))
+    todo = list(jobs([json.loads(l) for l in (ROOT / a.rows).open()], a.models.split(","), done, a.tag, a.say.split(",")))
     print(len(todo), "follow-ups to send,", len(done), "already sent")
     if a.do == "count":
         return
@@ -64,7 +68,7 @@ def main():
         for m in a.models.split(","):
             mine = [j for j in todo if j[0]["model"] == m]
             if mine:
-                submit(m, mine, a.cap, OUT, a.expect, a.max_tokens)
+                submit(m, mine, a.cap, OUT, a.expect, a.max_tokens, **extra)
         return
     cfg, budget, lock, stop = models(), Budget(a.cap), threading.Lock(), threading.Event()
 
@@ -73,7 +77,7 @@ def main():
         if stop.is_set():
             return
         try:
-            out, err, cost = call(cfg[s["model"]], ms, budget)
+            out, err, cost = call(cfg[s["model"]], ms, budget, **extra)
         except OverBudget as e:
             if not stop.is_set():
                 print("STOPPED:", e)

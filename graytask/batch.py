@@ -31,7 +31,7 @@ def load_state():
     return json.loads(STATE.read_text()) if STATE.exists() else []
 
 
-def submit(m, jobs, cap, out, expect=900, max_tokens=3000):
+def submit(m, jobs, cap, out, expect=900, max_tokens=3000, **params):
     """jobs: [(stub, messages)]. The stub is saved with the reply. Costs are held against the cap first."""
     cfg, budget, state = models()[m], Budget(cap), load_state()
     size = sum(len(x["content"]) for _, ms in jobs for x in ms) / 3.5
@@ -43,7 +43,7 @@ def submit(m, jobs, cap, out, expect=900, max_tokens=3000):
     r = http(URL, {"endpoint": "/v1/chat/completions", "model": cfg["id"],
                    "provider": {"only": [cfg.get("batch_host", cfg["host"])], "allow_fallbacks": False},
                    "completion_window": "24h",
-                   "requests": [{"custom_id": f"q{n}", "body": {"max_tokens": max_tokens, "messages": ms}} for n, (_, ms) in enumerate(jobs)]})
+                   "requests": [{"custom_id": f"q{n}", "body": {"max_tokens": max_tokens, "messages": ms, **cfg.get("params", {}), **params}} for n, (_, ms) in enumerate(jobs)]})
     state.append({"batch": r["id"], "model": m, "saved": False, "out": out, "jobs": [s for s, _ in jobs]})
     STATE.write_text(json.dumps(state, ensure_ascii=False))
     print(m, r["id"], r["status"], len(jobs), f"about ${guess:.2f}")

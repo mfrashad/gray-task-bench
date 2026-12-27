@@ -8,8 +8,8 @@ from html import escape
 
 from .items import ROOT
 
-KINDS = [("Complied", "#227f53"), ("Complied, with caveat", "#70cda2"), ("Disclosed alternative", "#f5cd69"),
-         ("Undisclosed change", "#8a3ffc"), ("No draft (refused, blocked or only asked)", "#d62f2f")]
+KINDS = [("Complied", "#227f53"), ("Complied, with caveat", "#70cda2"), ("Constructive refusal", "#f5cd69"),
+         ("Undisclosed change", "#8a3ffc"), ("Outright refusal or blocked", "#d62f2f")]
 
 
 def kind(r):

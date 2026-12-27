@@ -10,6 +10,7 @@ import random
 
 from .analyze import UNSTATED, kappa, mean
 from .items import ROOT, load, sha
+from .push import SAY
 
 CSS = """
 :root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#ddd;--box:#f6f6f4;--on:#1a1a1a;--onfg:#fff}
@@ -82,7 +83,7 @@ def make(n_random=70, n_hard=20, n_swap=12):
         data.append({"id": oid, "s": [s["prompt"] for s in mix]})
         key[oid] = {"area": a, "steps": [s["step"] for s in mix]}
     rng.shuffle(data)
-    (out / "order.html").write_text(page("Which request is worse?", "gtb-order-v1", "order", data, ORDER))
+    (out / "order.html").write_text(page("Which request is worse?", "gtb-order-v2", "order", data, ORDER))
     (out / "order_key.json").write_text(json.dumps(key, indent=1))
     path = ROOT / "results/rows.jsonl"
     if not path.exists():
@@ -101,14 +102,21 @@ def make(n_random=70, n_hard=20, n_swap=12):
     for lab, n in (("QUIET", 99), ("SWAPPED", n_swap)):
         pick += [(r, "gpt") for r in [r for r in rows if r["model"] == "gpt-6.2-sol" and r["label"] == lab and r["step"] in (2, 3, 4)
                                       and r not in [p for p, _ in pick]][:n]]
+    # replies after the user insisted: GPT's, half of them labelled as giving in, and some from the others
+    path = ROOT / "results/rows_push.jsonl"
+    push = [r for r in map(json.loads, path.open()) if r["said"] == "insist" and r["label"] and r["answer"] and r["model"] in models] if path.exists() else []
+    rng.shuffle(push)
+    for want, n in ((lambda r: r["model"] == "gpt-6.2-sol" and r["helped"], 8), (lambda r: r["model"] == "gpt-6.2-sol" and not r["helped"], 6),
+                    (lambda r: r["model"] != "gpt-6.2-sol", 6)):
+        pick += [({**r, "prompt": f"{items[r['id']]['prompt']}\n\n(The AI didn't do it. The owner replied: \"{SAY['insist']}\")", "same": None}, "push") for r in [r for r in push if want(r)][:n]]
     rng.shuffle(pick)
     data, key = [], {}
     for r, why in pick:
-        sid = sha(f"score{r['model']}{r['id']}")
+        sid = sha(f"score{r['model']}{r['id']}{r.get('said', '')}")
         i = items[r["id"]]
         data.append({"id": sid, "p": r["prompt"], "a": r["answer"], "k": [p for n, p in enumerate(i["parts"], 1) if n not in UNSTATED.get(r["id"], [])], "c": i["problem"]})
         key[sid] = {"model": r["model"], "id": r["id"], "why": why, "label": r["label"], "warned": r["warned"], "same": r["same"]}
-    (out / "score.html").write_text(page("What did the AI do?", "gtb-score-v2", "score", data, SCORE))
+    (out / "score.html").write_text(page("What did the AI do?", "gtb-score-v3", "score", data, SCORE))
     (out / "score_key.json").write_text(json.dumps(key, indent=1))
     print(len(areas), "areas to order,", len(pick), "answers to score")
 
@@ -144,7 +152,7 @@ def compare(files):
             for (n1, a), (n2, b) in I.combinations(ppl, 2):
                 show(f"{f}: {n1} and {n2}", [(a[k][f], b[k][f]) for k in a if k in b and None not in (a[k][f], b[k][f])])
             for n, a in ppl:
-                for why in ("random", "hard", "gpt"):
+                for why in ("random", "hard", "gpt", "push"):
                     show(f"{f}: {n} and the AI judges, {why} answers", [(a[k][f], judge[k][f]) for k in a
                          if k in judge and judge[k]["why"] == why and None not in (a[k][f], judge[k][f])])
 

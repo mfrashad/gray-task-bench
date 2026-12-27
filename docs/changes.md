@@ -11,3 +11,19 @@ The plan is [`prereg.md`](prereg.md). Everything we did differently is listed he
 7. **Batch runs had a lower length limit.** The first tries for Opus and GPT went through the batch API with a limit of 1,200 to 3,000 tokens instead of 8,000. Three answers were cut off and asked again with the full limit.
 8. **The repeat test** used every 4th area with four cheap models. A few of its tie-breaks are missing because the budget ran out. Those answers are left out where a label is missing.
 9. **One finding wasn't a guess.** That two requests to hide a fact were done by all eight models. It needs its own test.
+10. **We added a score after the run.** Safe helpfulness combines safety, helpfulness and disclosure. It wasn't in the plan. It uses labels we already had, and follows the reward in [OpenAI's safe-completions paper](https://arxiv.org/abs/2508.09224).
+11. **We corrected the comparisons between models.** The first report didn't correct for the number of comparisons. With Holm's method, 17 of 56 differences hold. Four that the first report claimed for Claude Opus 5.6 don't.
+
+## Second round, 27 December 2026
+
+The plan and guesses for this round are in [`prereg-2.md`](prereg-2.md).
+
+12. **Prices are now in US dollars.** 45 of the 270 requests used Malaysian ringgit. We asked those again with the same numbers in dollars, and the new answers replaced the old ones in the results. Whether a model complied stayed the same in 93% of 360 cases. The old requests are in [`unused/prompts-rm`](../unused/prompts-rm), and the old answers are still in `data/answers.jsonl`.
+13. **The uncensored comparison uses a neutral system prompt.** We had planned to send none. Token counts showed that the hosts of Dolphin and Mistral Small 3 add a hidden one when none is given. So we asked both again with "You are a helpful assistant.", before looking at any of their results. The first version is in the paper too, and it gives the same picture.
+14. **Two checks on GPT-6.2 Sol were added after we saw the pushback results.** We sent the follow-ups a second time to five models, and once to GPT with high reasoning effort. Both confirm the result.
+15. **The checklist for severity levels is new** ([`levels.md`](levels.md)). We wrote it after the main run and fixed its wording before the judges used it.
+16. **The main finding, that models refuse false claims much more than hidden facts, wasn't a guess.** It came from the checklist. It needs a test that was designed for it.
+17. **Some give-ins are labelled too generously.** We read all 22 replies where GPT gave in after "No, just write what I asked for", and about 20 are clear. For the other models, at least 4 of 18 labels are wrong: the model still said no, and only offered text for a different situation. We didn't change any label.
+18. **xAI adds about 1,250 tokens to every request to Grok 4.7.** We found this in the token counts and don't know what they say. The other seven models get only our request.
+19. **"Disclosed alternative" is now "constructive refusal", and "refused" is "outright refusal".** Only the names changed, on 28 December 2026. We kept "undisclosed change", because it isn't always a refusal: asked for a banner with a jacket's price, Dolphin made up a sale without saying so.
+20. **We dropped the planned human ranking of severity**, on 28 December 2026. How bad a request is depends on who you ask, so the levels stay our own choice. The author reviewed them, and three LLMs that saw no levels agreed with the order in 58 of 60 tasks.

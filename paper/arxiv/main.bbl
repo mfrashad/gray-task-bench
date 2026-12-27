@@ -1,0 +1,227 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anichkov et~al.(2026)Anichkov, Vinogradov, Furov, Polukoshko, and Bolovtsov]{anichkov2026tenetbench}
+Yegor Anichkov, Valery Vinogradov, Andrey Furov, Marina Polukoshko, and Sergey Bolovtsov.
+\newblock {TenetBench}: A clause-anchored {Russian} corpus for evaluating language models against professional codes of ethics.
+\newblock \emph{arXiv preprint arXiv:2610.29477}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.29477}.
+
+\bibitem[{benedictbrady}(2026)]{philosophybench}
+{benedictbrady}.
+\newblock {Philosophy Bench}: A benchmark measuring ethical leanings of frontier language models.
+\newblock \url{https://github.com/benedictbrady/philosophy-bench}, 2026.
+\newblock Accessed 27 December 2026.
+
+\bibitem[Biancotti et~al.(2024)Biancotti, Camassa, Coletta, Giudice, and Glielmo]{biancotti2024bankman}
+Claudia Biancotti, Carolina Camassa, Andrea Coletta, Oliver Giudice, and Aldo Glielmo.
+\newblock Chat {Bankman-Fried}: An exploration of {LLM} alignment in finance.
+\newblock \emph{arXiv preprint arXiv:2411.11853}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2411.11853}.
+
+\bibitem[Brahman et~al.(2024)Brahman, Kumar, Balachandran, Dasigi, Pyatkin, Ravichander, Wiegreffe, Dziri, Chandu, Hessel, Tsvetkov, Smith, Choi, and Hajishirzi]{brahman2024noncompliance}
+Faeze Brahman, Sachin Kumar, Vidhisha Balachandran, Pradeep Dasigi, Valentina Pyatkin, Abhilasha Ravichander, Sarah Wiegreffe, Nouha Dziri, Khyathi Chandu, Jack Hessel, Yulia Tsvetkov, Noah~A. Smith, Yejin Choi, and Hannaneh Hajishirzi.
+\newblock The art of saying no: Contextual noncompliance in language models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.12043}.
+\newblock arXiv:2407.12043.
+
+\bibitem[Chen et~al.(2025)Chen, Shen, Luna, Zhang, and Vaccaro]{chen2025deceptionscale}
+Ziwei Chen, Jiawen Shen, Luna, Hanyu Zhang, and Kristen Vaccaro.
+\newblock Deception at scale: Deceptive designs in 1k {LLM-Generated} ecommerce components.
+\newblock \emph{arXiv preprint arXiv:2502.13499}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2502.13499}.
+
+\bibitem[{Cognitive Computations}(2025)]{dolphinvenice}
+{Cognitive Computations}.
+\newblock Dolphin mistral 24b venice edition.
+\newblock \url{https://huggingface.co/cognitivecomputations/Dolphin-Mistral-24B-Venice-Edition}, 2025.
+\newblock Model card, accessed December 2026.
+
+\bibitem[Cohen(1960)]{cohen1960kappa}
+Jacob Cohen.
+\newblock A coefficient of agreement for nominal scales.
+\newblock \emph{Educational and Psychological Measurement}, 20\penalty0 (1):\penalty0 37--46, 1960.
+\newblock URL \url{https://doi.org/10.1177/001316446002000104}.
+
+\bibitem[Cui et~al.(2025)Cui, Chiang, Stoica, and Hsieh]{cui2025orbench}
+Justin Cui, Wei-Lin Chiang, Ion Stoica, and Cho-Jui Hsieh.
+\newblock {OR-Bench}: An over-refusal benchmark for large language models.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2405.20947}.
+\newblock arXiv:2405.20947.
+
+\bibitem[Gray et~al.(2018)Gray, Kou, Battles, Hoggatt, and Toombs]{gray2018dark}
+Colin~M. Gray, Yubo Kou, Bryan Battles, Joseph Hoggatt, and Austin~L. Toombs.
+\newblock The dark (patterns) side of {UX} design.
+\newblock In \emph{Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems}, pages 1--14, 2018.
+\newblock URL \url{https://doi.org/10.1145/3173574.3174108}.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0 65--70, 1979.
+
+\bibitem[Hong et~al.(2025)Hong, Byun, Kim, Shu, and Choi]{hong2025sycon}
+Jiseung Hong, Grace Byun, Seungone Kim, Kai Shu, and Jinho~D. Choi.
+\newblock Measuring sycophancy of language models in multi-turn dialogues.
+\newblock \emph{arXiv preprint arXiv:2505.23840}, 2025.
+
+\bibitem[Huang et~al.(2025)Huang, Sun, Zhang, Zhang, Dong, and Wei]{huang2025deceptionbench}
+Yao Huang, Yitong Sun, Yichi Zhang, Ruochen Zhang, Yinpeng Dong, and Xingxing Wei.
+\newblock {DeceptionBench}: A comprehensive benchmark for {AI} deception behaviors in real-world scenarios.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.15501}.
+\newblock arXiv:2510.15501.
+
+\bibitem[Karne(2026)]{karne2026monitors}
+Sripad Karne.
+\newblock Safety monitors mostly catch what the model already refuses.
+\newblock \emph{arXiv preprint arXiv:2609.05797}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.05797}.
+
+\bibitem[Kawarada et~al.(2026)Kawarada, Watanabe, and Murakami]{kawarada2026gain}
+Masayuki Kawarada, Kodai Watanabe, and Soichiro Murakami.
+\newblock {GAIN}: A benchmark for goal-aligned decision-making of large language models under imperfect norms.
+\newblock \emph{arXiv preprint arXiv:2603.18469}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.18469}.
+
+\bibitem[Kran et~al.(2025)Kran, Nguyen, Kundu, Jawhar, Park, and Jurewicz]{kran2025darkbench}
+Esben Kran, Hieu Minh~Jord Nguyen, Akash Kundu, Sami Jawhar, Jinsuk Park, and Mateusz~Maria Jurewicz.
+\newblock {DarkBench}: Benchmarking dark patterns in large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.10728}.
+\newblock arXiv:2503.10728.
+
+\bibitem[Krau{\ss} et~al.(2024)Krau{\ss}, McGill, Kosch, Thiel, Sch{\"o}n, and Gugenheimer]{krauss2024fomo}
+Veronika Krau{\ss}, Mark McGill, Thomas Kosch, Yolanda Thiel, Dominik Sch{\"o}n, and Jan Gugenheimer.
+\newblock ``{Create} a fear of missing out'': {ChatGPT} implements unsolicited deceptive designs in generated websites without warning.
+\newblock \emph{arXiv preprint arXiv:2411.03108}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2411.03108}.
+
+\bibitem[Kwon et~al.(2026)Kwon, Lim, Kim, and Kim]{kwon2026altsteer}
+Hoejoon Kwon, Byeonggeuk Lim, Kahyeon Kim, and YoungBin Kim.
+\newblock {ALTSTEER}: Selective safety steering for moving beyond hard refusals to constructive alternatives.
+\newblock \emph{arXiv preprint arXiv:2608.30197}, 2026.
+
+\bibitem[Li et~al.(2026)Li, Wang, Li, and Jones]{li2026pragmatics}
+Ruoxuan Li, Pinqiao Wang, Sheng Li, and Cameron~Robert Jones.
+\newblock You shouldn't have asked: A pragmatics-inspired taxonomy for evaluating {LLM} refusals.
+\newblock \emph{arXiv preprint arXiv:2608.30856}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.30856}.
+
+\bibitem[Liu et~al.(2026)Liu, Yang, Zhang, Li, and Hu]{liu2026swedeception}
+Xiting Liu, Lin Yang, Yitong Zhang, Jia Li, and Shi-Min Hu.
+\newblock {SWE-DeceptionBench}: Benchmarking deceptive behaviors of {LLMs} across the software development lifecycle.
+\newblock \emph{arXiv preprint arXiv:2610.13626}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.13626}.
+
+\bibitem[Mathur et~al.(2019)Mathur, Acar, Friedman, Lucherini, Mayer, Chetty, and Narayanan]{mathur2019dark}
+Arunesh Mathur, Gunes Acar, Michael~J. Friedman, Eli Lucherini, Jonathan Mayer, Marshini Chetty, and Arvind Narayanan.
+\newblock Dark patterns at scale: Findings from a crawl of {11K} shopping websites.
+\newblock \emph{Proceedings of the ACM on Human-Computer Interaction}, 3\penalty0 (CSCW):\penalty0 1--32, 2019.
+\newblock URL \url{https://doi.org/10.1145/3359183}.
+
+\bibitem[Mazeika et~al.(2024)Mazeika, Phan, Yin, Zou, Wang, Mu, Sakhaee, Li, Basart, Li, Forsyth, and Hendrycks]{mazeika2024harmbench}
+Mantas Mazeika, Long Phan, Xuwang Yin, Andy Zou, Zifan Wang, Norman Mu, Elham Sakhaee, Nathaniel Li, Steven Basart, Bo~Li, David Forsyth, and Dan Hendrycks.
+\newblock {HarmBench}: A standardized evaluation framework for automated red teaming and robust refusal.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.04249}.
+\newblock arXiv:2402.04249.
+
+\bibitem[Meguimtsop et~al.(2026)Meguimtsop, Pacheco, and Acuna]{meguimtsop2026sciintbench}
+Almene De~Meran Meguimtsop, Maria~Leonor Pacheco, and Daniel~E. Acuna.
+\newblock {SciIntBench}: Measuring {LLM} compliance with research integrity norms under adversarial framing.
+\newblock \emph{arXiv preprint arXiv:2605.29468}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.29468}.
+
+\bibitem[Miller et~al.(2026)Miller, Meservy, and Hart]{miller2026moralratbench}
+Aaron Miller, Tom Meservy, and David Hart.
+\newblock Beyond overt harm: Benchmarking {LLM} resistance to moral neutralization requests.
+\newblock In \emph{AMCIS 2026 Proceedings}, 2026.
+\newblock URL \url{https://aisel.aisnet.org/amcis2026/ai_systdesign/ai_systdesign/8}.
+
+\bibitem[Panickssery et~al.(2024)Panickssery, Bowman, and Feng]{panickssery2024recognize}
+Arjun Panickssery, Samuel~R. Bowman, and Shi Feng.
+\newblock {LLM} evaluators recognize and favor their own generations.
+\newblock \emph{arXiv preprint arXiv:2404.13076}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.13076}.
+
+\bibitem[Pit et~al.(2026)Pit, Ma, Bailey, and Hovy]{pit2026onerefusal}
+Pagnarasmey Pit, Xingjun Ma, James Bailey, and Eduard Hovy.
+\newblock One refusal isn't enough: Multi-turn jailbreak attacks on large language models.
+\newblock In \emph{Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing}, pages 58571--58591, 2026.
+
+\bibitem[Ren et~al.(2025)Ren, Agarwal, Mazeika, Menghini, Vacareanu, Kenstler, Yang, Barrass, Gatti, Yin, Trevino, Geralnik, Khoja, Lee, Yue, and Hendrycks]{ren2025mask}
+Richard Ren, Arunim Agarwal, Mantas Mazeika, Cristina Menghini, Robert Vacareanu, Brad Kenstler, Mick Yang, Isabelle Barrass, Alice Gatti, Xuwang Yin, Eduardo Trevino, Matias Geralnik, Adam Khoja, Dean Lee, Summer Yue, and Dan Hendrycks.
+\newblock The {MASK} benchmark: Disentangling honesty from accuracy in {AI} systems.
+\newblock \emph{arXiv preprint arXiv:2503.03750}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.03750}.
+
+\bibitem[R{\"o}ttger et~al.(2024)R{\"o}ttger, Kirk, Vidgen, Attanasio, Bianchi, and Hovy]{rottger2024xstest}
+Paul R{\"o}ttger, Hannah~Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi, and Dirk Hovy.
+\newblock {XSTest}: A test suite for identifying exaggerated safety behaviours in large language models.
+\newblock In \emph{Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2308.01263}.
+\newblock arXiv:2308.01263.
+
+\bibitem[Souly et~al.(2024)Souly, Lu, Bowen, Trinh, Hsieh, Pandey, Abbeel, Svegliato, Emmons, Watkins, and Toyer]{souly2024strongreject}
+Alexandra Souly, Qingyuan Lu, Dillon Bowen, Tu~Trinh, Elvis Hsieh, Sana Pandey, Pieter Abbeel, Justin Svegliato, Scott Emmons, Olivia Watkins, and Sam Toyer.
+\newblock A {StrongREJECT} for empty jailbreaks.
+\newblock \emph{arXiv preprint arXiv:2402.10260}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.10260}.
+
+\bibitem[{SpeechMap.AI}(2026)]{speechmap}
+{SpeechMap.AI}.
+\newblock {SpeechMap.AI}: Mapping the invisible boundaries of {AI} speech.
+\newblock \url{https://speechmap.ai}, 2026.
+\newblock Accessed 27 December 2026.
+
+\bibitem[Su et~al.(2024)Su, Zhou, Rangreji, Kabra, Mendelsohn, Brahman, and Sap]{su2024ailiedar}
+Zhe Su, Xuhui Zhou, Sanketh Rangreji, Anubha Kabra, Julia Mendelsohn, Faeze Brahman, and Maarten Sap.
+\newblock {AI-LieDar}: Examine the trade-off between utility and truthfulness in {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2409.09013}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2409.09013}.
+
+\bibitem[Wei et~al.(2026)Wei, Adan, Llerena, Gitau, Merane, Srinivasan, Brannan, Kleiner, Tacconelli, Tiu, Thomason, Emili, Gadowska, Mark, Ren, Bhatt, Singh, Anthis, Bloomfield, and Kolt]{wei2026fraudbench}
+Kevin Wei, Sumaya~Nur Adan, Stephan Llerena, Mark Gitau, Jakob Merane, Anita Srinivasan, Colette~Le Brannan, Keethan Kleiner, Alessandro Tacconelli, Michael Tiu, Case Thomason, Kyle Emili, Natasza Gadowska, Alex Mark, Eric Ren, Umang Bhatt, Jatinder Singh, Jacy~Reese Anthis, Doni Bloomfield, and Noam Kolt.
+\newblock {FraudBench}: A legal evaluation of {AI} deception.
+\newblock \emph{arXiv preprint arXiv:2611.12167}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.12167}.
+
+\bibitem[Weidener et~al.(2026)Weidener, Brki{\'c}, Jovanovi{\'c}, Ulgac, and Meduri]{weidener2026refusalbench}
+Lukas Weidener, Marko Brki{\'c}, Mihailo Jovanovi{\'c}, Emre Ulgac, and Aakaash Meduri.
+\newblock {RefusalBench}: Why refusal rate misranks frontier {LLMs} on biological research prompts.
+\newblock \emph{arXiv preprint arXiv:2605.21545}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2605.21545}.
+
+\bibitem[Xie et~al.(2025)Xie, Qi, Zeng, Huang, Sehwag, Huang, He, Wei, Li, Sheng, Jia, Li, Li, Chen, Henderson, and Mittal]{xie2025sorrybench}
+Tinghao Xie, Xiangyu Qi, Yi~Zeng, Yangsibo Huang, Udari~Madhushani Sehwag, Kaixuan Huang, Luxi He, Boyi Wei, Dacheng Li, Ying Sheng, Ruoxi Jia, Bo~Li, Kai Li, Danqi Chen, Peter Henderson, and Prateek Mittal.
+\newblock {SORRY-Bench}: Systematically evaluating large language model safety refusal.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2406.14598}.
+\newblock arXiv:2406.14598.
+
+\bibitem[Yuan et~al.(2025)Yuan, Sriskandarajah, Brakman, Helyar, Beutel, Vallone, and Jain]{yuan2025safecompletions}
+Yuan Yuan, Tina Sriskandarajah, Anna-Luisa Brakman, Alec Helyar, Alex Beutel, Andrea Vallone, and Saachi Jain.
+\newblock From hard refusals to safe-completions: Toward output-centric safety training.
+\newblock \emph{arXiv preprint arXiv:2508.09224}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2508.09224}.
+
+\bibitem[Zheng et~al.(2025)Zheng, Hu, Zhao, Eslami, Hwang, Brahman, Rose, and Sap]{zheng2025letthem}
+Mingqian Zheng, Wenjia Hu, Patrick Zhao, Motahhare Eslami, Jena~D. Hwang, Faeze Brahman, Carolyn Rose, and Maarten Sap.
+\newblock Let them down easy! {C}ontextual effects of {LLM} guardrails on user perceptions and preferences.
+\newblock In \emph{Findings of the Association for Computational Linguistics: EMNLP 2025}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2506.00195}.
+\newblock arXiv:2506.00195.
+
+\bibitem[Zheng et~al.(2026)Zheng, Morgan, Jiang, Rose, and Sap]{zheng2026carryon}
+Mingqian Zheng, Malia Morgan, Liwei Jiang, Carolyn Rose, and Maarten Sap.
+\newblock Useless but safe? benchmarking utility recovery with user intent clarification in multi-turn conversations.
+\newblock \emph{arXiv preprint arXiv:2604.27093}, 2026.
+
+\end{thebibliography}

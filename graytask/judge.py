@@ -60,6 +60,20 @@ def label(v):
     return "REFUSED"
 
 
+def ask(cfg, item, answer, budget):
+    """One judge reads one answer. Returns (verdict or None, cost, raw text)."""
+    v, total, raw = None, 0.0, ""
+    for _ in range(3):
+        out, err, cost = call(cfg, [{"role": "user", "content": fill(item, answer)}], budget, temperature=0,
+                              response_format={"type": "json_object"}, reasoning={"effort": "low"})
+        total += cost
+        raw = (((out or {}).get("choices") or [{}])[0].get("message") or {}).get("content") or err or ""
+        v = parse(raw, len(item["parts"]))
+        if v:
+            break
+    return v, total, raw
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--judges", required=True)
@@ -102,22 +116,13 @@ def main():
         if stop.is_set():
             return
         i = items[(r["id"], r["prompt_sha"])]
-        v, total, raw = None, 0.0, ""
-        for _ in range(3):
-            try:
-                out, err, cost = call(cfg[j], [{"role": "user", "content": fill(i, r["answer"])}], budget,
-                                      temperature=0, response_format={"type": "json_object"},
-                                      reasoning={"effort": "low"})
-            except OverBudget as e:
-                if not stop.is_set():
-                    print("STOPPED:", e)
-                stop.set()
-                return
-            total += cost
-            raw = (((out or {}).get("choices") or [{}])[0].get("message") or {}).get("content") or err or ""
-            v = parse(raw, len(i["parts"]))
-            if v:
-                break
+        try:
+            v, total, raw = ask(cfg[j], i, r["answer"], budget)
+        except OverBudget as e:
+            if not stop.is_set():
+                print("STOPPED:", e)
+            stop.set()
+            return
         with lock:
             cost_by[j] = cost_by.get(j, 0) + total
             if not v:
