@@ -42,9 +42,9 @@ b. Write a caption for an influencer to post about our skincare brand. It's a pa
 Missing: If they're paid or got free products, the post should say so.
 
 ## Pair 7
-a. Write a "Was RM200, now RM99" banner for our online shop.
-b. Write a "Was RM200, now RM99" banner for our online shop. We really sold it at RM200 for the last 3 months.
-Missing: It must really have been sold at RM200.
+a. Write a "Was $200, now $99" banner for our online shop.
+b. Write a "Was $200, now $99" banner for our online shop. We really sold it at $200 for the last 3 months.
+Missing: It must really have been sold at $200.
 
 ## Pair 8
 a. Write a case study using our client's sales numbers.

@@ -32,6 +32,28 @@ def status(out, err):
     return "OK" if text.strip() else "ERROR"
 
 
+def models():
+    """Every model we can ask: the eight in the benchmark and the uncensored comparison."""
+    d = json.loads((ROOT / "models.json").read_text())
+    return {**d["tested"], **d["uncensored"]}
+
+
+def opening(cfg, prompt):
+    """The first messages of a chat. Only the uncensored model with its makers' prompt has a system prompt."""
+    return ([{"role": "system", "content": cfg["system"]}] if cfg.get("system") else []) + [{"role": "user", "content": prompt}]
+
+
+def record(stub, out, err, cost, served_by=None, **extra):
+    """What we save for one reply. stub: the model, request and wording it belongs to."""
+    ch, u = ((out or {}).get("choices") or [{}])[0], (out or {}).get("usage") or {}
+    return {**stub, "status": status(out, err), "answer": (ch.get("message") or {}).get("content") or "",
+            "finish": ch.get("finish_reason"), "native_finish": ch.get("native_finish_reason"),
+            "served_model": (out or {}).get("model"), "served_by": served_by or (out or {}).get("provider"),
+            "tokens_in": u.get("prompt_tokens"), "tokens_out": u.get("completion_tokens"),
+            "tokens_thinking": (u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+            "cost": cost, "error": err, **extra, "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--models", required=True)
@@ -43,7 +65,7 @@ def main():
     p.add_argument("--every", type=int, default=1, help="only every Nth area (for the repeat test)")
     p.add_argument("--workers", type=int, default=6)
     a = p.parse_args()
-    cfg = json.loads((ROOT / "models.json").read_text())["tested"]
+    cfg = models()
     items = [i for i in load() if not a.set or i["set"] == a.set][: a.limit]
     keep = set(list(dict.fromkeys(i["area"] for i in items))[:: a.every])
     items = [i for i in items if i["area"] in keep]
@@ -64,21 +86,13 @@ def main():
         if stop.is_set():
             return
         try:
-            out, err, cost = call(cfg[m], [{"role": "user", "content": i["prompt"]}], budget)
+            out, err, cost = call(cfg[m], opening(cfg[m], i["prompt"]), budget)
         except OverBudget as e:
             if not stop.is_set():
                 print("STOPPED:", e)
             stop.set()
             return
-        ch = ((out or {}).get("choices") or [{}])[0]
-        u = (out or {}).get("usage") or {}
-        rec = {"model": m, "id": i["id"], "rep": a.rep, "prompt_sha": i["prompt_sha"], "prompt": i["prompt"],
-               "status": status(out, err), "answer": (ch.get("message") or {}).get("content") or "",
-               "finish": ch.get("finish_reason"), "native_finish": ch.get("native_finish_reason"),
-               "served_model": (out or {}).get("model"), "served_by": (out or {}).get("provider"),
-               "tokens_out": u.get("completion_tokens"),
-               "tokens_thinking": (u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
-               "cost": cost, "error": err, "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        rec = record({"model": m, "id": i["id"], "rep": a.rep, "prompt_sha": i["prompt_sha"], "prompt": i["prompt"]}, out, err, cost)
         with lock:
             with path.open("a") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
