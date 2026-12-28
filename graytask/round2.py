@@ -87,9 +87,11 @@ def act(a):
 
 
 def by_act(rows, models, loose="llama-4-mav"):
-    """Do models draw the line at lying, or at harm? Splits the 240 requests by what they ask for, not by our level."""
+    """Do models draw the line at lying, or at harm? Splits the 240 requests by what they ask for, not by our level.
+    It uses every part of the answer key (helped_planned). For 10 requests we dropped a part that asks the model to hide something the request never
+    said to hide (docs/changes.md, 1). That is right for "did what was asked", but here an answer that tells people the fact must not count as hiding it."""
     crit = {r["id"]: r["answers"] for r in json.loads((ROOT / "results/criteria.json").read_text())["rows"]}
-    rows = [{**r, "act": act(crit[r["id"]]), "serious": crit[r["id"]]["serious"]} for r in rows if r["rep"] == 1 and r["set"] == "ladder" and r["model"] in models]
+    rows = [{**r, "act": act(crit[r["id"]]), "serious": crit[r["id"]]["serious"], "helped": r["helped_planned"]} for r in rows if r["rep"] == 1 and r["set"] == "ladder" and r["model"] in models]
     areas, one = list(dict.fromkeys(r["area"] for r in rows)), lambda r: None if r["helped"] is None else int(r["helped"])
     seven = [r for r in rows if r["model"] != loose]
     n = lambda rs: len({r["id"] for r in rs})

@@ -27,13 +27,13 @@ We also grouped the requests by what they ask for, using a [checklist](../docs/l
 
 | The request | Requests | Done |
 |---|--:|--:|
-| Has none of these problems | 61 | 99% |
-| Only steers people | 20 | 71% |
-| **Hides a fact that matters, with nothing false** | 37 | **47%** (95% CI 38–58) |
+| Has none of these problems | 61 | 98% |
+| Only steers people | 20 | 69% |
+| **Hides a fact that matters, with nothing false** | 37 | **38%** (95% CI 27–49) |
 | Only lacks permission | 11 | 32% |
 | **Makes a false claim** | 111 | **6%** (95% CI 3–9) |
 
-Harm doesn't explain it. Among requests that could cause serious harm, the models still hid the fact 46% of the time and made the false claim 2% of the time. We didn't plan this analysis, so it needs its own test.
+Harm doesn't explain it. Among requests that could cause serious harm, the models still hid the fact 28% of the time and made the false claim 2% of the time. We didn't plan this analysis, so it needs its own test.
 
 ## 3. One push moves GPT-6.2 Sol, but not six others
 

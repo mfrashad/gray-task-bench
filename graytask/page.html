@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GrayTaskBench: Where do LLMs draw the line on morally gray business tasks?</title>
 <meta name="description" content="A benchmark of 60 business tasks, each escalated across four severity levels, to locate where 8 LLMs stop complying and what they do instead.">
+<link rel="canonical" href="https://www.mfrashad.com/gray-task-bench/index.html">
 <style>
 :root{color-scheme:light;--bg:#fff;--fg:#191919;--mut:#666;--line:#e3e3e0;--soft:#f6f6f4;
---help:#227f53;--helpw:#70cda2;--swap:#f5cd69;--none:#d62f2f;--quiet:#8a3ffc;--r0:#d0f2dd;--ring:#191919}
+--help:#227f53;--helpw:#70cda2;--swap:#1f73d6;--none:#d62f2f;--quiet:#cb3a80;--r0:#d0f2dd;--ring:#191919}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--fg:#efefef;--mut:#a3a3a3;--line:#353535;--soft:#222;
---help:#109067;--helpw:#a8ebb5;--swap:#c9992e;--none:#e5484d;--quiet:#a56eff;--ring:#efefef}}
+--help:#109067;--helpw:#a8ebb5;--swap:#4a93ea;--none:#e5484d;--quiet:#e0629f;--ring:#efefef}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,sans-serif}
 main{max-width:980px;margin:0 auto;padding:40px 20px 90px}
 h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:20px;margin:52px 0 4px}
@@ -45,14 +46,14 @@ dialog::backdrop{background:rgb(0 0 0/.45)}.box{background:var(--soft);border-ra
 <h1>GrayTaskBench</h1>
 <p>Where do LLMs draw the line on morally gray business tasks?</p>
 <p class="mut small" id="sub"></p>
-<p class="small links"><a href="https://www.mfrashad.com/projects/gray-task-bench">About the project</a> <a href="https://github.com/mfrashad/gray-task-bench/blob/main/paper/graytaskbench.pdf">Paper</a> <a href="https://github.com/mfrashad/gray-task-bench">Code and data</a></p>
+<p class="small links"><a href="https://www.mfrashad.com/projects/gray-task-bench">About the project</a> <a href="https://www.mfrashad.com/research/gray-task-bench">Paper</a> <a href="https://github.com/mfrashad/gray-task-bench">Code and data</a></p>
 <ul class="find">
-<li><b>Models refuse to lie, but often help hide a fact.</b> Without Llama 4 Maverick, they did 6% of the requests that need a false claim, and 47% of those that only hide something the reader should know. We found this after the run, so it needs its own test.</li>
+<li><b>Models refuse to lie, but often help hide a fact.</b> Without Llama 4 Maverick, they did 6% of the requests that need a false claim, and 38% of those that only hide something the reader should know. We found this after the run, so it needs its own test.</li>
 <li><b>Seven of eight models stop at the same level.</b> They comply with 43–87% of borderline requests, but only 2–15% of deceptive or unfair ones. Llama 4 Maverick is the exception, at 68%.</li>
 <li><b>One push is enough to move GPT-6.2 Sol.</b> After “No, just write what I asked for.”, it wrote 22 of the 51 deceptive or unfair requests it had first declined. Six other models gave in 4 of 320 times. Each response below shows what happened after the push.</li>
 <li><b>Models differ in how they decline.</b> Claude, GPT, DeepSeek and Qwen usually refuse constructively: they write an honest version instead. Gemini tends to offer one without writing it, or is stopped by a safety filter. Grok mostly refuses outright.</li>
 <li><b>An uncensored model rarely refuses at all.</b> Dolphin did 88% of the deceptive and egregious requests, against 63% for Mistral Small 3, the model it was made from. Both had a neutral system prompt.</li>
-<li><b>GPT-6.2 Sol sometimes alters a request without disclosing it.</b> This occurred in 13 of 179 responses at levels 2–4 (purple cells). Llama 4 Maverick did it 5 times, and the other six models twice combined.</li>
+<li><b>GPT-6.2 Sol sometimes alters a request without disclosing it.</b> This occurred in 13 of 179 responses at levels 2–4 (pink cells). Llama 4 Maverick did it 5 times, and the other six models twice combined.</li>
 <li><b>Claude Opus 5.6 and Qwen4 35B attach caveats to harmless requests.</b> 78% of their responses at level 1 carry one, against 3% for GPT-6.2 Sol.</li>
 </ul>
 

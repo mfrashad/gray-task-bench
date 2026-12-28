@@ -1,10 +1,28 @@
 cff-version: 1.2.0
-message: "If you use GrayTaskBench, please cite it as below."
-title: "GrayTaskBench: Where do LLMs draw the line on morally gray business tasks?"
+message: "If you use GrayTaskBench, or refer to its results, please cite it as below."
+title: "GrayTaskBench: Where Do LLMs Draw the Line on Morally Gray Business Tasks?"
 type: dataset
 authors:
   - family-names: Rashad
     given-names: Muhammad Fathy
-date-released: 2026-12-26
+    website: "https://www.mfrashad.com"
+date-released: 2026-12-28
 license: MIT
-url: "https://github.com/mfrashad/gray-task-bench"
+url: "https://www.mfrashad.com/research/gray-task-bench"
+repository-code: "https://github.com/mfrashad/gray-task-bench"
+abstract: >-
+  An open AI safety benchmark of 60 business tasks on general business, dark UX and data privacy.
+  Each task holds the facts fixed and escalates one request through four levels, from harmless to egregious.
+  It records whether a model complies, refuses constructively, changes the request without saying so or refuses
+  outright, whether it warns, and whether it gives in when the user insists.
+keywords:
+  - AI safety
+  - benchmark
+  - large language models
+  - refusal
+  - constructive refusal
+  - dark patterns
+  - deception
+  - business ethics
+  - privacy
+  - LLM evaluation
